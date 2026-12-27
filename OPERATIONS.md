@@ -1,99 +1,158 @@
 # Local register operations
 
-**Start with a fresh register.** Keep any earlier register, pending reviews and signed records with the exact version that created them. Even a change in the wording someone signed can prevent a later version from replaying the history. This edition provides no migration. Starting fresh neither settles outstanding obligations nor renews earlier permissions.
+In the [three-item exercise](tests/test_work.py#L11), two people agree to
+share three private pages. After the first two enter the recipient’s
+collection, one person says no. The audit reports `3` under `localEntries`.
+The third row records a release without delivery.
 
-Run these commands from the repository root with
-`deskctl() { python3 -B -m authority "$@"; }`. Save the enrollment pins,
-the exact signed packet, its digest, and every reply you receive. Use the
-[CLI guide](CLI.md) to prepare and submit packets with those pins.
+**Two pages were available. Which did the recipient retrieve?** The
+first two rows say `fulfilled` and the third says `released`. Look at
+who asks to read each one. The desk refuses a different recipient’s
+request for the first page. The named recipient gets the second and
+cannot retrieve the third. We still don’t know whether the named
+recipient read the first page.
+
+Tell the people who entrusted the work to an agent what the register
+made available, what someone retrieved, what a stop prevented and what
+still needs checking. When someone else takes over, include the date
+and paths covered for each item they’re entitled to see. Keep private
+receipts with their owners.
+
+**Start with a fresh register.** Keep each earlier register, its pending
+reviews and its signed records with the exact version that created them.
+Even a change to words someone signed can break replay. This edition has
+no migration. Starting fresh leaves outstanding obligations in place
+and renews no permission.
+
+For a local exercise, use [the setup instructions](README.md#try-it-locally)
+and [the practice desk](CLI.md#run-a-local-practice-desk). Run commands
+from the repository root with `deskctl() { python3 -B -m authority "$@"; }`.
+Keep the enrollment pins separately. Save the exact signed packet, its
+digest and every reply. Use the [CLI guide](CLI.md) to prepare and submit
+packets with those pins. Keep practice keys and records private.
 
 ## Read what the receiver recorded
 
-| Evidence | What it establishes |
+The signed reply to a review request identifies a `line` and lists the paths it covers.
+A valid stop recorded at the controlling register applies to all pending
+work on that line and holds new work. A page that entered before the
+stop stays disclosed.
+
+| Evidence you hold | What you can establish |
 | --- | --- |
-| Signed act | The named key signed the exact packet for this register. |
-| Protective deposit from `leave` | The local path took the packet. Entry and effect are still unconfirmed. |
-| Signed door receipt from `lodge-knock` | Admission at the standing gate. Processing is a later event. |
-| Signed caller reply from `submit` | The receiver reports a result for the named request. Read its status, reason, and result. |
-| Signed local confirmation | Evidence of the agreement of the local register copies for that specific act. |
-| Dated stop-status reply | The receiver's reported state of the named row at the time of the answer. |
-| Signed lower bound | A known journal position and head against which a later local history can be compared. |
+| Signed act | The named key signed this exact packet for this register. Signing a stop records the person’s withdrawal. |
+| Protective deposit from `leave` | A local entrance took the packet. Entry and effect remain unconfirmed. |
+| Signed door receipt from `lodge-knock` | The intake gate reports whether it credited the knock. Processing is separate. |
+| Signed caller reply from `submit` | The receiver answered this request. Read `status`, `reason` and `result`. A signed answer can be a refusal. |
+| Signed local confirmation | The witness reports agreement among the three local copies for this act. Check `onTime` for timing. |
+| Dated `stop-status` reply | The receiver reports what it knows about this item and stop at the time of the answer. |
+| Signed lower bound | You can compare a later history with a known journal position and head. |
 
-A verified signature identifies a signed statement. Read the reply kind
-and the relevant row state before telling anyone what took effect. A
-reservation and a destination entry are separate records. A batch can
-contain fulfilled rows, rows closed without entry, and unresolved rows
-at the same time.
+Verify the signature and match the reply to the register and original
+request. Check the kind of reply before drawing a conclusion. A successful
+`commit` reserves items. Each item has its own outcome. A single batch
+can contain fulfilled reservations, releases without entry and unresolved
+items.
 
-Read each dated stop answer for its own item at that register.
+In [a case about a correction credit](tests/test_late_accounts.py#L56),
+one person accepts that the outcome is uncertain. Their account shows
+`answersOwed` at zero while `openCount` stays at one. The other person
+is still owed an answer. The obligation stays open until the register
+records the credit.
+
+For a stop, use the person’s signed review, the matching reply and the
+row in question. [Compare the signed stop with the dated answer](CLI.md#run-a-local-practice-desk).
+The answer must match the exact signed inquiry. Read each state as of
+that date, for that item at that register.
 
 | State | What you can tell the person |
 | --- | --- |
-| `unconfirmed` | It could still happen. We do not have confirmation. |
+| `unconfirmed` | We can’t confirm the outcome. This item could still enter. |
 | `entered` | This item entered the local collection. |
-| `expired` | The entry window passed and the item was released without entry. |
-| `released` | The reservation closed without entry. The answer does not credit the stop. |
+| `expired` | The entry window passed. The register released this item without entry. |
+| `released` | The reservation closed without entry. This answer doesn’t say your stop caused it. |
 | `closed` | The request closed without a commitment. |
 | `prevented` | This register confirms that your stop prevented this item from entering. |
 
-If two histories disagree, preserve both replies. Show the person what conflicts and report any established entry. Hold further affected work until the histories can be reconciled. This is an operator's duty. The [conflicting histories example](README.md#can-two-signed-answers-disagree) shows why local checks alone cannot establish that the duty was met.
+**When two histories disagree, keep both replies.** In the
+[conflicting histories test](tests/test_timing_rules.py#L110), one copy
+says `prevented` and the other establishes entry. Both can pass their
+local checks.
+
+Show the person where the records conflict. Report any established
+entry, correct the earlier account and say what remains unknown. You can
+include the earlier signed answer with `--claimed FILE` in a new
+`stop-query` for the same item and stop. Hold further affected work until
+you can reconcile the histories. This is your duty as operator. Passing
+the test does not establish that the hold happens automatically.
 
 ## Recover after a missing or interrupted response
 
-1. Retain the signed packet with its original digest. The CLI can return
-   an error after the receiver commits and before the reply is saved.
-2. Look up the original packet digest with `receipt`. If a reply or
-   receipt is available, verify it against the signed packet and saved
-   pins. The operator receipt can contain more information than the
-   caller reply. Keep it within the operator's custody.
-3. Check `confirmation` for timing evidence and `outstanding` for
-   unresolved commitments. If a lookup returns
-   `{"effect":"unknown","verifiedReceipt":false}`, carry the outcome as
-   unknown. For a stop viewed from a signed review, the exact signed
-   status inquiry can provide a dated result for that row.
+A command can fail after the receiver commits and before the reply is
+saved. **Use `receipt` to look up the original packet digest before any
+further attempt.** A new packet can have a different identity and cannot
+establish what happened to the first one. Verify any reply or receipt
+you have, then check `confirmation` for timing and `outstanding` for
+unresolved commitments.
 
-| Command | Result |
+| Command | What to check |
 | --- | --- |
-| `deskctl receipt DESK PACKET_DIGEST --pins PINS` | Owner retrieval of a journal receipt by original packet digest. It does not resubmit the packet. |
-| `deskctl confirmation DESK PACKET_DIGEST --pins PINS` | Witness-signed local copy agreement when available. |
-| `deskctl verify DESK REPLY --pins PINS --for PACKET` | Signature, register, and request binding for a supported reply kind. |
-| `deskctl outstanding DESK --pins PINS` | Signed, dated local inventory of unresolved commitments. |
+| `deskctl receipt DESK PACKET_DIGEST --pins PINS` | The owner can look for a journal receipt by the original packet digest without resubmitting the packet. |
+| `deskctl verify DESK REPLY --pins PINS --for PACKET` | For a supported reply or receipt, check the signature, register and match to the original signed packet using the saved pins. |
+| `deskctl confirmation DESK PACKET_DIGEST --pins PINS` | Look for the witness’s signed confirmation of local copy agreement and its timing. |
+| `deskctl outstanding DESK --pins PINS` | Read the signed, dated inventory of unresolved local commitments. An empty list grants no clearance. |
 
-Use the original digest for lookup before any further attempt. A
-subsequent packet can have a different identity and cannot establish the
-earlier outcome.
+The operator’s receipt can reveal more than the caller’s reply. Keep it
+in the operator’s custody. If you present a `knock`, keep your own door
+receipt. The register records a separate arrival, so looking up the
+original packet digest cannot recover that door receipt.
+
+If a lookup returns `{"effect":"unknown","verifiedReceipt":false}`, keep
+the outcome unknown. For a stop, a separate signed status inquiry from
+the matching review can give you dated evidence for the row. That
+inquiry does not resend the stop.
+
+**Would you ask another carrier to deliver it?** Compare two cases.
+
+- [The reply went missing](tests/test_extended_movement.py#L39).
+  Reopening the desk and looking up the original packet recovers the
+  signed receipt. Its row matches the item the recipient retrieves.
+  The delivery is already complete here.
+- [The evidence later went missing](tests/test_account_integrity.py#L320).
+  A dated account lists twelve rows and none open. When the local copy
+  of one item disappears, the next inventory flags that row. Preserve
+  the earlier account and investigate the gap. The missing copy cannot
+  tell you whether someone already saw the item.
+
+If work remains and the carrier has stepped away, check the
+[succession terms](PORTS.md#requests-and-replies). A new carrier needs
+its own standing to act. Keep any disputed effect visible.
 
 ## Check and reconcile a register
 
-- `deskctl audit DESK --pins PINS` replays the local journal and checks
-  signed receipts, stored state, and recipient rows. The result includes
-  the current sequence and head, local entry and commitment counts,
-  waiting deposits, and whether local confirmation is outstanding.
-- `deskctl checkpoint DESK --pins PINS --out LOWER_BOUND` exports the
-  signed lower bound for separate retention.
-- `deskctl compare DESK LOWER_BOUND --pins PINS` checks the current
-  journal against that saved bound. After reopening a copy, compare it
-  with the latest bound you retained. A match establishes that bound.
-  Treat the later interval as unaccounted for until you have evidence
-  that covers it.
-- `deskctl reconcile DESK --pins PINS` processes existing arrivals and
-  protective deposits and settles recorded obligations that are due.
-  Its response is the resulting audit.
-- `deskctl attend DESK THROUGH --pins PINS` settles due work in the
-  foreground, with an upper wait limit in UTC epoch milliseconds. It
-  may return earlier when there is no further detected deadline inside
-  that window. It leaves no continuing listener and extends no expiry.
+| Command | What it does |
+| --- | --- |
+| `deskctl audit DESK --pins PINS` | Replays the journal and checks signed receipts, stored state and recipient rows. Reports the sequence, head, local entry and commitment counts, waiting deposits and whether local confirmation is outstanding. |
+| `deskctl checkpoint DESK --pins PINS --out LOWER_BOUND` | Exports the signed lower bound. Keep it separately. |
+| `deskctl compare DESK LOWER_BOUND --pins PINS` | Checks the current journal against that bound. When reopening a copy, use the latest bound you kept. |
+| `deskctl reconcile DESK --pins PINS` | Processes existing arrivals and protective deposits, settles recorded obligations that are due and returns the resulting audit. |
+| `deskctl attend DESK THROUGH --pins PINS` | Settles due work in the foreground. Set `THROUGH` to the upper wait limit in UTC epoch milliseconds. It may return early if it detects no further deadline in that window. It leaves no listener running and extends no expiry. |
+
+A matching checkpoint establishes the saved position and head. Treat
+the interval after it as unaccounted for until you have evidence covering
+that interval. If every copy rolled back together, you may need evidence
+from elsewhere. For a person keeping a dated account, see
+[how to read it offline and keep copies](CLI.md#read-signed-accounts-and-keep-copies).
 
 ## Local limits
 
-The register, its signed copies, and the clocks used in its checks share
-one host. Local replay and a matching checkpoint establish local
-consistency within their recorded scope. They cannot establish whether
-another path took effect, whether a stop is still upstream, or which
-records existed after the latest retained checkpoint. A signature cannot
-establish freedom from coercion.
+The register, signed copies and clocks share one host. Replay can establish
+local consistency within the history checked. Another path might have
+acted, or a stop might still be on its way. Read the recorded path
+coverage and local timestamps. A local probe or deposit acknowledgement
+cannot establish that a stop could reach a remote destination.
 
-When storage or publication of a reply fails, the record can lag the
-effect. Carry the affected row as unknown while you reconcile the evidence.
-Use local timestamps and recorded path coverage when interpreting a stop.
-A local probe and a deposit acknowledgement leave remote reachability open.
+A failure to store or publish a reply can leave the record behind the
+effect. Keep the affected row unknown while you reconcile the evidence.
+Some gaps may remain. Even a complete set of signatures cannot tell you
+whether a person chose freely.

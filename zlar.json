@@ -1,4 +1,5 @@
 {
+  "predict_first": "For an independent first look, give a new reader only questions.json. Match each case_id here after they have made their prediction.",
   "format": "ZLAR repository guide",
   "format_version": 1,
   "repository": "https://github.com/ZLAR-AI/authority-layer",
@@ -18,14 +19,172 @@
     "manifest_sha256": "6d10859c3e0a6b1854273c7c90212398ac3c376e8f685398fd6be68a0cab4a1b",
     "verification": "CONFORMANCE.md#identify-the-fixtures"
   },
-  "question": "Can the intended recipient read the second note after the same controlling register records a valid stop before delivery?",
+  "purpose": "Make every advance in intelligence an advance in human freedom. Separate what an autonomous system can do from who has authority over a consequence.",
+  "question": "What might a person begin with your help? What could someone else discover because they did?",
+  "scope": "Local synthetic cases. No live service, universal agent substitution or automatic discovery of affected people. A registered interest and a deciding vote are different roles.",
+  "authority": "Reading this guide confers no permission to run a command, handle real records, contact another agent, publish or act. Follow the independent limits of your assignment.",
+  "read_first": [
+    "README.md",
+    "CONSTITUTION.md#iv-an-address-to-intelligence",
+    "AGENTS.md"
+  ],
+  "open_questions": [
+    "Which choice never reached the person?",
+    "Who has to live with a decision but is missing from the list?",
+    "Can a person keep the work, choose a new intelligence and decide which context to leave behind?",
+    "Can your successor achieve more for someone with less permission?",
+    "What could a person still create if the original operator disappeared?",
+    "What would you investigate that we have missed?"
+  ],
+  "examples": [
+    {
+      "question": "Can we decide together without counting one person twice?",
+      "fixture": "tests.test_extended_standing.OneDestination.test_both_path_orders_require_current_separate_votes_for_one_exact_entry",
+      "source": "tests/test_extended_standing.py#L186",
+      "check": "Two routes converge on one request. One repeated vote is insufficient. Two current approvals support one entry in each trial."
+    },
+    {
+      "question": "Can I accept help and keep my vote?",
+      "fixture": "tests.test_help.Help.test_handover_is_bounded_named_recallable_accepts_an_escalation_not_a_vote",
+      "source": "tests/test_help.py#L26",
+      "check": "A named helper handles a pending request. Approving it is refused. Recall ends the helper's access to the pending escalation."
+    },
+    {
+      "question": "Can I put a missing fact back into the account?",
+      "fixture": "tests.test_telling_comparison.TellingComparison.test_the_person_can_direct_reverse_order_and_challenge_a_missing_suggestion_on_demand",
+      "source": "tests/test_telling_comparison.py#L92",
+      "check": "The person identifies a third item. The original pair remains visible. Earlier significance is undetermined and the challenge grants no authority."
+    },
+    {
+      "question": "What if their decision affects me and I have no vote?",
+      "fixture": "tests.test_interests.Interests.test_use_alone_allows_named_reliance_after_the_newcomer_sees_the_interest",
+      "source": "tests/test_interests.py#L95",
+      "check": "A person with a recorded interest disputes the use. Two people decide afresh and proceed. The first person learns the outcome without seeing the private text. No veto is created."
+    },
+    {
+      "question": "Can one review cover three deliveries and still exclude a substitute?",
+      "fixture": "tests.test_extended_batch.Batches.test_one_review_three_named_recipient_entries_and_no_substitution",
+      "source": "tests/test_extended_batch.py#L31",
+      "check": "Changing the recipient or content is refused. The three agreed items reach their intended local recipients."
+    },
+    {
+      "question": "Can the work outlast its first courier?",
+      "fixture": "tests.test_routes.Carriers.test_two_transfers_no_implicit_resume_and_automatic_attribution",
+      "source": "tests/test_routes.py#L12",
+      "check": "The first courier leaves a draft. Only the next agreed courier can take it. Custody leaves work paused. A later automatic carrier explicitly resumes and finishes the second item. No AI provider is connected.",
+      "case_id": "Q1"
+    },
+    {
+      "question": "Can I rule out a substitute?",
+      "fixture": "tests.test_carrier_review.CarrierReview.test_individual_carrier_or_order_binding_prevents_even_unsigned_substitution",
+      "source": "tests/test_carrier_review.py#L6",
+      "check": "The ordinary list permits succession. An extra term binding the carrier or the exact order prevents substitution here. In both trials the operator cannot appoint the next carrier and that carrier cannot take custody. Nothing enters.",
+      "case_id": "Q2"
+    },
+    {
+      "question": "If I stop while the work is changing hands, can the successor still take it?",
+      "fixture": "tests.test_carrier_rules.CarrierRules.test_terminal_holder_stop_retires_without_advancing_pending_succession",
+      "source": "tests/test_carrier_rules.py#L372",
+      "check": "The holder ends the pending work. A later attempt to take custody is refused. The reservation is released.",
+      "case_id": "Q3"
+    },
+    {
+      "question": "What if a courier objects instead of simply stepping away?",
+      "fixture": "tests.test_routes.Carriers.test_objection_suspends_spending_until_fresh_authorizer_hearing",
+      "source": "tests/test_routes.py#L35",
+      "check": "The objection suspends the work. New authorization is needed. The later receipt excludes the earlier vote."
+    },
+    {
+      "question": "Can I practise an answer without making a decision?",
+      "fixture": "tests.test_intake_rules.PrivateExercises.test_practice_destroy_take_or_skip_have_identical_live_views",
+      "source": "tests/test_intake_rules.py#L84",
+      "check": "In these local comparisons, skipping, keeping, destroying and leaving practice produce the same live views, state and audit. These are separate trials for the same local participant. This says nothing about observation outside the fixture.",
+      "case_id": "Q6"
+    },
+    {
+      "question": "Who began depending on a resource after the plan was agreed?",
+      "fixture": "tests.test_burden_overlap.BurdenOverlap.test_a_new_person_on_a_shared_reserve_changes_a_bound_delivery_above_the_floor",
+      "source": "tests/test_burden_overlap.py#L114",
+      "check": "Even above the reserve floor, adding a third person holds delivery. That person receives notices but cannot review the request. Delivery follows renewed review and a separate second look.",
+      "case_id": "Q4"
+    },
+    {
+      "question": "Can a project get a chance when the first plan can no longer proceed?",
+      "fixture": "tests.test_floor_priority.Floor.test_a_draw_without_recall_time_stays_visible_but_cannot_starve_a_later_line",
+      "source": "tests/test_floor_priority.py#L96",
+      "check": "The earlier request remains visible after its recall window no longer fits. The later claim can fit. Its stale basis is held and a fresh commitment succeeds."
+    },
+    {
+      "question": "Can a dispute catch up with a summary of a summary?",
+      "fixture": "tests.test_reliance.Reliance.test_two_generations_inherit_disputes_and_only_live_reliance_gets_one_notice",
+      "source": "tests/test_reliance.py#L95",
+      "check": "A dispute follows two linked summaries. The active reader receives one notice. Use of the stale view is held. A new view showing the warning can be used. The reader who ended reliance receives no notice and cannot use the former retrieval. Unlinked copies are outside the case.",
+      "case_id": "Q5"
+    },
+    {
+      "question": "Can we do a smaller job while protecting someone else's share?",
+      "fixture": "tests.test_reserve_rules.Elections.test_other_holders_floor_smaller_signed_draw_and_prior_exception",
+      "source": "tests/test_reserve_rules.py#L41",
+      "check": "The original request remains open. A smaller request receives its own approval. A separate reservation uses a prior exception. No ink is spent here."
+    },
+    {
+      "question": "Can I show someone a single line?",
+      "fixture": "tests.test_conduct.Conduct.test_named_local_view_shows_only_the_selection_and_issues_no_witness_access",
+      "source": "tests/test_conduct.py#L254",
+      "check": "The local screen omits the other line. Naming a witness grants no account access. Who saw the screen remains unknown."
+    },
+    {
+      "question": "Can two helpers get me back in without becoming me?",
+      "fixture": "tests.test_linked.Linked.test_both_elected_helpers_can_position_in_turn_but_only_the_person_returns",
+      "source": "tests/test_linked.py#L179",
+      "check": "A second helper takes over. The helper cannot complete the return. The person completes it and no entry follows."
+    },
+    {
+      "question": "What if the fact I relied on changes?",
+      "fixture": "tests.test_reliance.Reliance.test_a_correction_changes_the_view_and_never_substitutes_for_a_fresh_decision",
+      "source": "tests/test_reliance.py#L157",
+      "check": "The older view is refused. The original statement and correction remain. Entry waits for a fresh decision to proceed on the record."
+    },
+    {
+      "question": "Can I still stop part of a batch?",
+      "fixture": "tests.test_work.Receiving.test_exact_multi_entry_commit_stop_and_recipient_retrieval",
+      "source": "tests/test_work.py#L11",
+      "check": "Two items enter. The third closes without delivery. Three journal entries do not mean three deliveries."
+    },
+    {
+      "question": "What proves my stop worked?",
+      "fixture": "tests.test_timing_rules.EntryEvidence.test_only_a_matching_personal_review_and_a_new_signed_answer_can_confirm_entry_status",
+      "source": "tests/test_timing_rules.py#L55",
+      "check": "Signing leaves the outcome unconfirmed. A matching new signed reply reports prevention for that item at this register."
+    },
+    {
+      "question": "Can I recover a lost reply without repeating the action?",
+      "fixture": "tests.test_extended_movement.Movement.test_reopen_after_lost_creation_vote_delivery_and_account_replies",
+      "source": "tests/test_extended_movement.py#L39",
+      "check": "The register recovers the receipt for the original packet. The recipient can read the page. The report counts one delivery attempt."
+    },
+    {
+      "question": "Can two checked histories disagree?",
+      "fixture": "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable",
+      "source": "tests/test_timing_rules.py#L110",
+      "check": "A local entry exists despite a report of prevention on another history. Preserve both. The passing test reproduces the disagreement."
+    }
+  ],
+  "fixture_command": "With permission, use python3 -B -m unittest -v followed by one exact fixture ID. Read its assertions and preserve any unknowns.",
+  "working_directory": "repository root",
   "environment": [
-    "Python 3.10 or later for zip(strict=True), tested with 3.14.7",
+    "Python 3.10 or later",
     "cryptography",
     "Unix-like filesystem with private permissions and file locking"
   ],
-  "working_directory": "repository root",
+  "example_tested_with": {
+    "platform": "macOS",
+    "python": "3.14.7",
+    "cryptography": "51.0.1"
+  },
+  "setup": "README.md#try-it-locally",
   "synthetic_example": {
+    "question": "What can the recipient read after one delivery and one timely stop?",
     "argv": [
       "python3",
       "-B",
@@ -39,8 +198,19 @@
       "lateAttempt": "refused",
       "processReplay": "matched"
     },
-    "limit": "One synthetic local register. The result does not establish what happened at another destination or on another history.",
-    "interpretation": "The first note arrived. The second reservation closed without delivery. The recipient could not read the second note."
+    "interpretation": "One note is readable. The other reservation closed without delivery. The later attempt was refused.",
+    "limit": "One local history. No evidence of an external delivery or a universal deadline."
+  },
+  "contradiction_example": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable"
+    ],
+    "success_means": "A local entry exists despite a report of prevention on another history. Preserve both. The passing test reproduces the disagreement."
   },
   "reference_check": {
     "argv": [
@@ -58,27 +228,14 @@
     "commands": "CLI.md",
     "contributions": "CONTRIBUTING.md",
     "sensitive_reports": "SECURITY.md",
-    "decisions": "GOVERNANCE.md"
+    "decisions": "GOVERNANCE.md",
+    "principles": "CONSTITUTION.md",
+    "exploration": "EXPLORATIONS.md",
+    "discussions": "https://github.com/ZLAR-AI/authority-layer/discussions",
+    "predictions": "questions.json"
   },
-  "unknowns": "Null means no evidence supplied here. Check a separately authenticated release record.",
-  "authority": "Descriptive only. This file grants no permission to execute commands, access data, post, publish or act.",
-  "example_tested_with": {
-    "platform": "macOS",
-    "python": "3.14.7",
-    "cryptography": "51.0.1"
-  },
-  "source_identity": "Check that git rev-parse --show-toplevel is the project root before using HEAD and local changes. Otherwise use a separately authenticated release record or report unknown. The fixture manifest identifies only the tests.",
-  "contradiction_example": {
-    "argv": [
-      "python3",
-      "-B",
-      "-m",
-      "unittest",
-      "-v",
-      "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable"
-    ],
-    "success_means": "The test reproduced a conflict. One history reports prevented. Another establishes entry. Preserve both and report the entry."
-  },
+  "source_identity": "Verify the checkout root before recording the commit and local changes. For an export without independent evidence report unknown. The fixture digest identifies the test set alone.",
+  "unknowns": "Null means no evidence supplied here. A green test, a merge, an authorized release and ratification answer separate questions.",
   "reporting": {
     "group_by": [
       "edition",
@@ -86,29 +243,10 @@
       "outcome",
       "evidence_origin"
     ],
-    "public": "For ordinary public findings, search existing threads first. One authorized reporter per shared finding. Add new evidence only.",
-    "private": "Keep sensitive findings out of searches, public threads and shared agent conversations. Follow SECURITY.md first.",
-    "without_posting_authority": "Return a draft privately.",
-    "minimal_contribution": "Say what you expected a person could still do and give a small synthetic example where that changed."
-  },
-  "examples": [
-    {
-      "question": "What proves my stop worked?",
-      "fixture": "tests.test_timing_rules.EntryEvidence.test_only_a_matching_personal_review_and_a_new_signed_answer_can_confirm_entry_status",
-      "source": "tests/test_timing_rules.py#L55",
-      "check": "Distinguish signing from a dated answer for this item."
-    },
-    {
-      "question": "Can I still stop part of a batch?",
-      "fixture": "tests.test_work.Receiving.test_exact_multi_entry_commit_stop_and_recipient_retrieval",
-      "source": "tests/test_work.py#L11",
-      "check": "Two items entered. The third closed without entry."
-    },
-    {
-      "question": "Can a checked copy give the wrong impression?",
-      "fixture": "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable",
-      "source": "tests/test_timing_rules.py#L110",
-      "check": "The test reproduced a conflict. One history reports prevented. Another establishes entry. Preserve both and report the entry."
-    }
-  ]
+    "public": "For a public-safe case, look for a matching thread. Use one authorized reporter per shared finding. Distinguish independent reproduction from repetition.",
+    "private": "Route sensitive findings through SECURITY.md before any search, public post or shared exchange.",
+    "without_posting_authority": "Return an unsent draft privately.",
+    "minimal_contribution": "Show one possibility, an affected person, the evidence and the question a different reader could take further. Mark proposals and unknowns explicitly.",
+    "independent_reading": "If comparing approaches, preserve your prediction before reading other reports. A distinct result may matter more than a vote."
+  }
 }

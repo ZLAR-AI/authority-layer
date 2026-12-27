@@ -1,14 +1,26 @@
-# What did you test?
+# What would convince someone else?
 
-**Run one full check at a time on each machine.** Some cases use real deadlines. Run `python3 -B -m tools.verify` on a quiet machine, separately from load tests. If a case misses a deadline, keep the result and repeat the check in isolation. Report both runs, even if the second one passes.
+A helper can take work off your hands. Can they cast your vote? A test of the [handover](tests/test_help.py#L26) has to show both the useful thing the helper can do and where their authority ends.
 
-Quick exercise — `python3 -B -m tools.walk`. Full reference check — `python3 -B -m tools.verify`. See the [environment requirements](README.md#try-two-deliveries). Run from the root without optimization. Allow time for a full run.
+A **fixture** fixes the setup, actions and expected results for a case. Under [Article III of the draft Constitution](CONSTITUTION.md#iii-the-builder), conformity requires passing every fixture without narrowing any of them. A single passing case can teach you a great deal. Report it as one case.
 
-The reference runner loads code, tests and indexes from the checkout. A successful exit and final `PASS` describe that combination. It currently expects 802 fixtures and coverage of 263 registered operations. These counts help identify an edition. They cannot establish that its assertions are unchanged.
+## Run a reference check
+
+Use a clean, trusted checkout. Follow [the setup instructions](README.md#try-it-locally) in an isolated environment. The walkthrough ran on macOS with Python 3.14.7 and `cryptography` 46.0.5 and 51.0.1. Other environments need their own checks. Run from the project root with Python optimization off.
+
+| To examine | Run |
+| --- | --- |
+| Two synthetic deliveries | `python3 -B -m tools.walk` |
+| One question | `python3 -B -m unittest -v` followed by a single full `fixture` ID from [zlar.json](zlar.json) |
+| The reference implementation against its whole suite | `python3 -B -m tools.verify` |
+
+**Run one full check at a time on a quiet machine.** Some fixtures use real deadlines. Keep load tests separate. If a deadline is missed, retain the result, run the check in isolation and report both outcomes even if the second passes.
+
+Allow time for the full check. The runner uses the implementation, tests and indexes in that checkout. A successful exit and final `PASS` describe that combination. It expects 802 fixtures and coverage of 263 registered operations. The numbers alone cannot show whether someone changed an assertion. [One test succeeds by reproducing a contradiction](README.md#can-two-signed-answers-disagree).
 
 ## Identify the fixtures
 
-A fixture is a repeatable case with its setup, actions and expected results. The [draft Constitution](CONSTITUTION.md) identifies this set by the SHA-256 digest of [FIXTURES.sha256](FIXTURES.sha256). Each line lists a file digest, two spaces and its path. Use a fresh checkout with LF line endings. From the root, compare the entire file list and contents, then compare the printed digest with the one in Article III.
+The [manifest](FIXTURES.sha256) gives each file digest followed by two spaces and a path. Start from a fresh copy with LF line endings. Check the entire set, including extra files, then compare the printed SHA-256 with Article III.
 
 ```sh
 python3 -B - <<'PY'
@@ -24,14 +36,19 @@ print(sha256(manifest).hexdigest())
 PY
 ```
 
-This checks consistency inside one copy. Someone could change the draft and manifest together. To check an official edition, obtain the expected digest and revision from an independently authenticated [release record](GOVERNANCE.md). Without that evidence, report the local result and leave acceptance unknown.
+This establishes internal consistency. The same person could change both the manifest and the draft. For an official edition, check the revision and expected digest against an independently authenticated [release record](GOVERNANCE.md). If you lack it, report what you observed locally and leave acceptance unknown.
+
+## What if you prevent a failure the test reproduces?
+
+Suppose your design prevents the two conflicting histories in [this test](tests/test_timing_rules.py#L110). Show where the histories would have diverged and what you observed there. Can an authorized delivery still succeed under consistent conditions? Report both outcomes.
+
+Under the present draft, an assertion you cannot reproduce remains an unmet assertion. Keep that result visible even if you believe your design serves the person better. [Propose a change to the standard](GOVERNANCE.md) with the original expectation, your alternative and a case that would expose a weaker guarantee. A reviewer cannot waive the assertion by agreeing with your reasoning.
 
 ## Compare a change
 
-Try the [two histories example](README.md#can-two-signed-answers-disagree) before interpreting a green test. Some tests pass because they successfully reproduce a limit.
+1. Identify the exact candidate. Keep an independent copy of the reviewer’s original fixtures, expected results, indexes and checking tools in a clean environment.
+2. Run the comparison against those unchanged expectations. If the interface makes it impossible, describe that incompatibility. Keep any proposed new tests and their results separate.
+3. For another implementation, use an adapter or port the fixtures one by one. Preserve setup, inputs, timing, competing actions and every assertion. Publish a mapping with one result per fixture when safe and authorized. Mark missing coverage unknown. The Python runner alone cannot certify another implementation.
+4. Record the revision, baseline digest, environment, commands, outcomes, skips and differences. Separate what you observed from what you inferred. [Keep sensitive evidence private](SECURITY.md).
 
-For a proposed implementation, compare against the [identified baseline](GOVERNANCE.md) in an independent clean environment. Keep the reviewer-controlled tests, expected results, indexes and checking machinery fixed. Check the exact candidate under review. A revised test suite belongs in a separate comparison. If the interface prevents a comparison, report the incompatibility. Do not silently adapt a failing expectation.
-
-For another language, show the mapping for each fixture and preserve setup, inputs, timing, competing actions and every assertion. The supplied Python runner does not certify a second implementation. Report absent coverage as unknown.
-
-Record the candidate revision, baseline, environment, commands, outcomes, skipped cases and differences. Respect [the private reporting boundary](SECURITY.md). A disagreement with an expected result can be a valuable finding even when the proposed change cannot be accepted.
+If the only way to make a test pass is to remove a choice a person had, tell us about that choice. The test itself may deserve a challenge. [Who can change the standard?](GOVERNANCE.md)
