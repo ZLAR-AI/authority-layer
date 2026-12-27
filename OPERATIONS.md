@@ -1,5 +1,7 @@
 # Local register operations
 
+**Start with a fresh register.** Keep any earlier register, pending reviews and signed records with the exact version that created them. Even a change in the wording someone signed can prevent a later version from replaying the history. This edition provides no migration. Starting fresh neither settles outstanding obligations nor renews earlier permissions.
+
 Run these commands from the repository root with
 `deskctl() { python3 -B -m authority "$@"; }`. Save the enrollment pins,
 the exact signed packet, its digest, and every reply you receive. Use the

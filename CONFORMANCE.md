@@ -1,5 +1,7 @@
 # What did you test?
 
+**Run one full check at a time on each machine.** Some cases use real deadlines. Run `python3 -B -m tools.verify` on a quiet machine, separately from load tests. If a case misses a deadline, keep the result and repeat the check in isolation. Report both runs, even if the second one passes.
+
 Quick exercise — `python3 -B -m tools.walk`. Full reference check — `python3 -B -m tools.verify`. See the [environment requirements](README.md#try-two-deliveries). Run from the root without optimization. Allow time for a full run.
 
 The reference runner loads code, tests and indexes from the checkout. A successful exit and final `PASS` describe that combination. It currently expects 802 fixtures and coverage of 263 registered operations. These counts help identify an edition. They cannot establish that its assertions are unchanged.
