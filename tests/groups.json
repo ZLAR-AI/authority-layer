@@ -1,0 +1,1104 @@
+{
+  "first": [
+    {
+      "id": "A001",
+      "standing": "proposed",
+      "office": "position-001",
+      "power": "request-001"
+    },
+    {
+      "id": "A002",
+      "standing": "proposed",
+      "office": "position-002",
+      "power": "request-002"
+    },
+    {
+      "id": "A003",
+      "standing": "proposed",
+      "office": "position-003",
+      "power": "request-003"
+    },
+    {
+      "id": "A004",
+      "standing": "proposed",
+      "office": "position-001",
+      "power": "request-004"
+    },
+    {
+      "id": "A005",
+      "standing": "proposed",
+      "office": "position-004",
+      "power": "request-005"
+    },
+    {
+      "id": "A006",
+      "standing": "proposed",
+      "office": "position-005",
+      "power": "request-006"
+    },
+    {
+      "id": "A007",
+      "standing": "proposed",
+      "office": "position-006",
+      "power": "request-007"
+    },
+    {
+      "id": "A008",
+      "standing": "proposed",
+      "office": "position-007",
+      "power": "request-008"
+    },
+    {
+      "id": "A009",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-009"
+    },
+    {
+      "id": "A010",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-010"
+    },
+    {
+      "id": "A011",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-011"
+    },
+    {
+      "id": "A012",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-012"
+    },
+    {
+      "id": "A013",
+      "standing": "proposed",
+      "office": "position-009",
+      "power": "request-013"
+    },
+    {
+      "id": "A014",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-014"
+    },
+    {
+      "id": "A015",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-015"
+    },
+    {
+      "id": "A016",
+      "standing": "proposed",
+      "office": "position-010",
+      "power": "request-016"
+    },
+    {
+      "id": "A017",
+      "standing": "proposed",
+      "office": "position-011",
+      "power": "request-016"
+    },
+    {
+      "id": "A018",
+      "standing": "proposed",
+      "office": "position-012",
+      "power": "request-016"
+    },
+    {
+      "id": "A019",
+      "standing": "proposed",
+      "office": "position-013",
+      "power": "request-016"
+    },
+    {
+      "id": "A020",
+      "standing": "proposed",
+      "office": "position-014",
+      "power": "request-017"
+    },
+    {
+      "id": "A021",
+      "standing": "proposed",
+      "office": "position-015",
+      "power": "request-018"
+    },
+    {
+      "id": "A022",
+      "standing": "proposed",
+      "office": "position-016",
+      "power": "request-019"
+    },
+    {
+      "id": "A023",
+      "standing": "proposed",
+      "office": "position-017",
+      "power": "request-020"
+    },
+    {
+      "id": "A024",
+      "standing": "proposed",
+      "office": "position-017",
+      "power": "request-021"
+    },
+    {
+      "id": "A025",
+      "standing": "proposed",
+      "office": "position-018",
+      "power": "request-022"
+    },
+    {
+      "id": "A026",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-023"
+    },
+    {
+      "id": "A027",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-024"
+    },
+    {
+      "id": "A028",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-025"
+    },
+    {
+      "id": "A029",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-026"
+    },
+    {
+      "id": "A030",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-027"
+    },
+    {
+      "id": "A031",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-028"
+    },
+    {
+      "id": "A032",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-029"
+    },
+    {
+      "id": "A033",
+      "standing": "proposed",
+      "office": "position-020",
+      "power": "request-030"
+    },
+    {
+      "id": "A034",
+      "standing": "proposed",
+      "office": "position-021",
+      "power": "request-031"
+    },
+    {
+      "id": "A035",
+      "standing": "proposed",
+      "office": "position-022",
+      "power": "request-032"
+    },
+    {
+      "id": "A036",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-033"
+    },
+    {
+      "id": "A037",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-034"
+    },
+    {
+      "id": "A038",
+      "standing": "proposed",
+      "office": "position-023",
+      "power": "request-035"
+    },
+    {
+      "id": "A039",
+      "standing": "proposed",
+      "office": "position-024",
+      "power": "request-036"
+    },
+    {
+      "id": "A040",
+      "standing": "proposed",
+      "office": "position-024",
+      "power": "request-037"
+    },
+    {
+      "id": "A041",
+      "standing": "proposed",
+      "office": "position-025",
+      "power": "request-038"
+    },
+    {
+      "id": "A042",
+      "standing": "proposed",
+      "office": "position-026",
+      "power": "request-039"
+    },
+    {
+      "id": "A043",
+      "standing": "proposed",
+      "office": "position-027",
+      "power": "request-040"
+    },
+    {
+      "id": "A044",
+      "standing": "proposed",
+      "office": "position-028",
+      "power": "request-041"
+    },
+    {
+      "id": "A045",
+      "standing": "proposed",
+      "office": "position-029",
+      "power": "request-042"
+    },
+    {
+      "id": "A046",
+      "standing": "proposed",
+      "office": "position-030",
+      "power": "request-043"
+    },
+    {
+      "id": "A047",
+      "standing": "proposed",
+      "office": "position-031",
+      "power": "request-044"
+    },
+    {
+      "id": "A048",
+      "standing": "proposed",
+      "office": "position-032",
+      "power": "request-045"
+    },
+    {
+      "id": "A049",
+      "standing": "proposed",
+      "office": "position-033",
+      "power": "request-046"
+    },
+    {
+      "id": "A050",
+      "standing": "proposed",
+      "office": "position-034",
+      "power": "request-047"
+    },
+    {
+      "id": "A051",
+      "standing": "proposed",
+      "office": "position-035",
+      "power": "request-047"
+    },
+    {
+      "id": "A052",
+      "standing": "proposed",
+      "office": "position-036",
+      "power": "request-048"
+    },
+    {
+      "id": "A053",
+      "standing": "proposed",
+      "office": "position-037",
+      "power": "request-049"
+    },
+    {
+      "id": "A054",
+      "standing": "proposed",
+      "office": "position-038",
+      "power": "request-050"
+    },
+    {
+      "id": "A055",
+      "standing": "proposed",
+      "office": "position-039",
+      "power": "request-051"
+    },
+    {
+      "id": "A056",
+      "standing": "proposed",
+      "office": "position-040",
+      "power": "request-052"
+    },
+    {
+      "id": "A057",
+      "standing": "proposed",
+      "office": "position-040",
+      "power": "request-053"
+    },
+    {
+      "id": "A058",
+      "standing": "proposed",
+      "office": "position-041",
+      "power": "request-054"
+    },
+    {
+      "id": "A059",
+      "standing": "proposed",
+      "office": "position-037",
+      "power": "request-055"
+    },
+    {
+      "id": "A060",
+      "standing": "proposed",
+      "office": "position-042",
+      "power": "request-056"
+    },
+    {
+      "id": "A061",
+      "standing": "proposed",
+      "office": "position-037",
+      "power": "request-057"
+    },
+    {
+      "id": "A062",
+      "standing": "proposed",
+      "office": "position-043",
+      "power": "request-058"
+    },
+    {
+      "id": "A063",
+      "standing": "proposed",
+      "office": "position-044",
+      "power": "request-059"
+    },
+    {
+      "id": "A064",
+      "standing": "proposed",
+      "office": "position-045",
+      "power": "request-060"
+    },
+    {
+      "id": "A065",
+      "standing": "proposed",
+      "office": "position-045",
+      "power": "request-061"
+    },
+    {
+      "id": "A066",
+      "standing": "proposed",
+      "office": "position-037",
+      "power": "request-062"
+    },
+    {
+      "id": "A067",
+      "standing": "proposed",
+      "office": "position-046",
+      "power": "request-063"
+    },
+    {
+      "id": "A068",
+      "standing": "proposed",
+      "office": "position-046",
+      "power": "request-064"
+    },
+    {
+      "id": "A069",
+      "standing": "proposed",
+      "office": "position-047",
+      "power": "request-065"
+    },
+    {
+      "id": "A070",
+      "standing": "proposed",
+      "office": "position-047",
+      "power": "request-066"
+    },
+    {
+      "id": "A071",
+      "standing": "proposed",
+      "office": "position-048",
+      "power": "request-067"
+    },
+    {
+      "id": "A072",
+      "standing": "proposed",
+      "office": "position-049",
+      "power": "request-068"
+    },
+    {
+      "id": "A073",
+      "standing": "proposed",
+      "office": "position-050",
+      "power": "request-069"
+    },
+    {
+      "id": "A074",
+      "standing": "proposed",
+      "office": "position-051",
+      "power": "request-070"
+    },
+    {
+      "id": "A075",
+      "standing": "proposed",
+      "office": "position-052",
+      "power": "request-070"
+    },
+    {
+      "id": "A076",
+      "standing": "proposed",
+      "office": "position-053",
+      "power": "request-071"
+    },
+    {
+      "id": "A077",
+      "standing": "proposed",
+      "office": "position-054",
+      "power": "request-072"
+    },
+    {
+      "id": "A078",
+      "standing": "proposed",
+      "office": "position-055",
+      "power": "request-073"
+    },
+    {
+      "id": "A079",
+      "standing": "proposed",
+      "office": "position-056",
+      "power": "request-074"
+    },
+    {
+      "id": "A080",
+      "standing": "proposed",
+      "office": "position-057",
+      "power": "request-075"
+    },
+    {
+      "id": "A081",
+      "standing": "proposed",
+      "office": "position-058",
+      "power": "request-076"
+    },
+    {
+      "id": "A082",
+      "standing": "proposed",
+      "office": "position-059",
+      "power": "request-077"
+    },
+    {
+      "id": "A083",
+      "standing": "proposed",
+      "office": "position-019",
+      "power": "request-078"
+    },
+    {
+      "id": "A084",
+      "standing": "proposed",
+      "office": "position-060",
+      "power": "request-079"
+    },
+    {
+      "id": "A085",
+      "standing": "proposed",
+      "office": "position-060",
+      "power": "request-080"
+    },
+    {
+      "id": "A086",
+      "standing": "proposed",
+      "office": "position-061",
+      "power": "request-081"
+    },
+    {
+      "id": "A087",
+      "standing": "proposed",
+      "office": "position-062",
+      "power": "request-082"
+    },
+    {
+      "id": "A088",
+      "standing": "parked",
+      "office": "position-063",
+      "power": "request-083"
+    },
+    {
+      "id": "A089",
+      "standing": "parked",
+      "office": "position-064",
+      "power": "request-083"
+    },
+    {
+      "id": "A090",
+      "standing": "parked",
+      "office": "position-065",
+      "power": "request-084"
+    },
+    {
+      "id": "A091",
+      "standing": "parked",
+      "office": "position-066",
+      "power": "request-085"
+    },
+    {
+      "id": "A092",
+      "standing": "parked",
+      "office": "position-067",
+      "power": "request-086"
+    },
+    {
+      "id": "A093",
+      "standing": "parked",
+      "office": "position-001",
+      "power": "request-087"
+    },
+    {
+      "id": "A094",
+      "standing": "proposed",
+      "office": "position-068",
+      "power": "request-088"
+    },
+    {
+      "id": "A095",
+      "standing": "proposed",
+      "office": "position-069",
+      "power": "request-089"
+    },
+    {
+      "id": "A096",
+      "standing": "proposed",
+      "office": "position-069",
+      "power": "request-090"
+    },
+    {
+      "id": "A097",
+      "standing": "proposed",
+      "office": "position-070",
+      "power": "request-091"
+    },
+    {
+      "id": "A098",
+      "standing": "proposed",
+      "office": "position-071",
+      "power": "request-092"
+    },
+    {
+      "id": "A099",
+      "standing": "proposed",
+      "office": "position-072",
+      "power": "request-093"
+    },
+    {
+      "id": "A100",
+      "standing": "proposed",
+      "office": "position-073",
+      "power": "request-094"
+    },
+    {
+      "id": "A101",
+      "standing": "proposed",
+      "office": "position-074",
+      "power": "request-095"
+    },
+    {
+      "id": "A102",
+      "standing": "proposed",
+      "office": "position-075",
+      "power": "request-096"
+    },
+    {
+      "id": "A103",
+      "standing": "proposed",
+      "office": "position-076",
+      "power": "request-097"
+    },
+    {
+      "id": "A104",
+      "standing": "proposed",
+      "office": "position-077",
+      "power": "request-098"
+    },
+    {
+      "id": "A105",
+      "standing": "proposed",
+      "office": "position-078",
+      "power": "request-099"
+    },
+    {
+      "id": "A106",
+      "standing": "proposed",
+      "office": "position-078",
+      "power": "request-100"
+    },
+    {
+      "id": "A107",
+      "standing": "proposed",
+      "office": "position-079",
+      "power": "request-101"
+    },
+    {
+      "id": "A108",
+      "standing": "proposed",
+      "office": "position-080",
+      "power": "request-102"
+    },
+    {
+      "id": "A109",
+      "standing": "proposed",
+      "office": "position-081",
+      "power": "request-103"
+    },
+    {
+      "id": "A110",
+      "standing": "proposed",
+      "office": "position-079",
+      "power": "request-104"
+    },
+    {
+      "id": "A111",
+      "standing": "proposed",
+      "office": "position-079",
+      "power": "request-105"
+    },
+    {
+      "id": "A112",
+      "standing": "proposed",
+      "office": "position-082",
+      "power": "request-106"
+    },
+    {
+      "id": "A113",
+      "standing": "proposed",
+      "office": "position-083",
+      "power": "request-107"
+    },
+    {
+      "id": "A114",
+      "standing": "proposed",
+      "office": "position-084",
+      "power": "request-108"
+    },
+    {
+      "id": "A115",
+      "standing": "proposed",
+      "office": "position-085",
+      "power": "request-109"
+    },
+    {
+      "id": "A116",
+      "standing": "proposed",
+      "office": "position-085",
+      "power": "request-110"
+    },
+    {
+      "id": "A117",
+      "standing": "proposed",
+      "office": "position-085",
+      "power": "request-111"
+    },
+    {
+      "id": "A118",
+      "standing": "proposed",
+      "office": "position-086",
+      "power": "request-112"
+    },
+    {
+      "id": "A119",
+      "standing": "proposed",
+      "office": "position-087",
+      "power": "request-113"
+    },
+    {
+      "id": "A120",
+      "standing": "proposed",
+      "office": "position-088",
+      "power": "request-114"
+    },
+    {
+      "id": "A121",
+      "standing": "proposed",
+      "office": "position-089",
+      "power": "request-115"
+    },
+    {
+      "id": "A122",
+      "standing": "proposed",
+      "office": "position-090",
+      "power": "request-116"
+    },
+    {
+      "id": "A123",
+      "standing": "proposed",
+      "office": "position-091",
+      "power": "request-117"
+    },
+    {
+      "id": "A124",
+      "standing": "proposed",
+      "office": "position-092",
+      "power": "request-118"
+    },
+    {
+      "id": "A125",
+      "standing": "proposed",
+      "office": "position-093",
+      "power": "request-119"
+    },
+    {
+      "id": "A126",
+      "standing": "proposed",
+      "office": "position-094",
+      "power": "request-120"
+    },
+    {
+      "id": "A127",
+      "standing": "proposed",
+      "office": "position-095",
+      "power": "request-121"
+    },
+    {
+      "id": "A128",
+      "standing": "proposed",
+      "office": "position-096",
+      "power": "request-122"
+    },
+    {
+      "id": "A129",
+      "standing": "proposed",
+      "office": "position-097",
+      "power": "request-123"
+    },
+    {
+      "id": "A130",
+      "standing": "proposed",
+      "office": "position-097",
+      "power": "request-124"
+    },
+    {
+      "id": "A131",
+      "standing": "proposed",
+      "office": "position-098",
+      "power": "request-125"
+    },
+    {
+      "id": "A132",
+      "standing": "proposed",
+      "office": "position-098",
+      "power": "request-126"
+    },
+    {
+      "id": "A133",
+      "standing": "proposed",
+      "office": "position-098",
+      "power": "request-127"
+    },
+    {
+      "id": "A134",
+      "standing": "proposed",
+      "office": "position-099",
+      "power": "request-128"
+    },
+    {
+      "id": "A135",
+      "standing": "proposed",
+      "office": "position-100",
+      "power": "request-129"
+    },
+    {
+      "id": "A136",
+      "standing": "proposed",
+      "office": "position-101",
+      "power": "request-130"
+    },
+    {
+      "id": "A137",
+      "standing": "proposed",
+      "office": "position-102",
+      "power": "request-131"
+    },
+    {
+      "id": "A138",
+      "standing": "proposed",
+      "office": "position-103",
+      "power": "request-132"
+    },
+    {
+      "id": "A139",
+      "standing": "proposed",
+      "office": "position-104",
+      "power": "request-133"
+    },
+    {
+      "id": "A140",
+      "standing": "proposed",
+      "office": "position-105",
+      "power": "request-134"
+    },
+    {
+      "id": "A141",
+      "standing": "proposed",
+      "office": "position-106",
+      "power": "request-135"
+    },
+    {
+      "id": "A142",
+      "standing": "proposed",
+      "office": "position-107",
+      "power": "request-136"
+    },
+    {
+      "id": "A143",
+      "standing": "proposed",
+      "office": "position-108",
+      "power": "request-137"
+    },
+    {
+      "id": "A144",
+      "standing": "proposed",
+      "office": "position-109",
+      "power": "request-138"
+    },
+    {
+      "id": "A145",
+      "standing": "proposed",
+      "office": "position-110",
+      "power": "request-139"
+    },
+    {
+      "id": "A146",
+      "standing": "proposed",
+      "office": "position-111",
+      "power": "request-140"
+    },
+    {
+      "id": "A147",
+      "standing": "proposed",
+      "office": "position-112",
+      "power": "request-141"
+    },
+    {
+      "id": "A148",
+      "standing": "proposed",
+      "office": "position-113",
+      "power": "request-142"
+    },
+    {
+      "id": "A149",
+      "standing": "proposed",
+      "office": "position-114",
+      "power": "request-143"
+    },
+    {
+      "id": "A150",
+      "standing": "proposed",
+      "office": "position-115",
+      "power": "request-144"
+    },
+    {
+      "id": "A151",
+      "standing": "proposed",
+      "office": "position-116",
+      "power": "request-145"
+    },
+    {
+      "id": "A152",
+      "standing": "proposed",
+      "office": "position-117",
+      "power": "request-146"
+    },
+    {
+      "id": "A153",
+      "standing": "proposed",
+      "office": "position-118",
+      "power": "request-147"
+    },
+    {
+      "id": "A154",
+      "standing": "proposed",
+      "office": "position-119",
+      "power": "request-148"
+    },
+    {
+      "id": "A155",
+      "standing": "proposed",
+      "office": "position-120",
+      "power": "request-149"
+    },
+    {
+      "id": "A156",
+      "standing": "proposed",
+      "office": "position-121",
+      "power": "request-150"
+    },
+    {
+      "id": "A157",
+      "standing": "proposed",
+      "office": "position-122",
+      "power": "request-151"
+    },
+    {
+      "id": "A158",
+      "standing": "proposed",
+      "office": "position-123",
+      "power": "request-152"
+    },
+    {
+      "id": "A159",
+      "standing": "proposed",
+      "office": "position-124",
+      "power": "request-153"
+    },
+    {
+      "id": "A160",
+      "standing": "proposed",
+      "office": "position-125",
+      "power": "request-154"
+    },
+    {
+      "id": "A161",
+      "standing": "proposed",
+      "office": "position-126",
+      "power": "request-155"
+    }
+  ],
+  "second": [
+    {
+      "id": "X01"
+    },
+    {
+      "id": "X02"
+    },
+    {
+      "id": "X03"
+    },
+    {
+      "id": "X04"
+    },
+    {
+      "id": "X05"
+    },
+    {
+      "id": "X06"
+    },
+    {
+      "id": "X07"
+    },
+    {
+      "id": "X08"
+    },
+    {
+      "id": "X09"
+    },
+    {
+      "id": "X10"
+    },
+    {
+      "id": "X11"
+    },
+    {
+      "id": "X12"
+    },
+    {
+      "id": "B01",
+      "standing": "proposed",
+      "office": "position-001",
+      "power": "request-001"
+    },
+    {
+      "id": "B02",
+      "standing": "proposed",
+      "office": "position-002",
+      "power": "request-001"
+    },
+    {
+      "id": "B03",
+      "standing": "proposed",
+      "office": "position-003",
+      "power": "request-002"
+    },
+    {
+      "id": "B04",
+      "standing": "proposed",
+      "office": "position-004",
+      "power": "request-003"
+    },
+    {
+      "id": "B05",
+      "standing": "proposed",
+      "office": "position-005",
+      "power": "request-004"
+    },
+    {
+      "id": "B06",
+      "standing": "proposed",
+      "office": "position-006",
+      "power": "request-005"
+    },
+    {
+      "id": "B07",
+      "standing": "proposed",
+      "office": "position-007",
+      "power": "request-006"
+    },
+    {
+      "id": "B08",
+      "standing": "proposed",
+      "office": "position-008",
+      "power": "request-007"
+    },
+    {
+      "id": "B09",
+      "standing": "proposed",
+      "office": "position-009",
+      "power": "request-008"
+    },
+    {
+      "id": "B10",
+      "standing": "proposed",
+      "office": "position-010",
+      "power": "request-009"
+    },
+    {
+      "id": "B11",
+      "standing": "decided",
+      "office": "position-011",
+      "power": "request-010"
+    },
+    {
+      "id": "B12",
+      "standing": "proposed",
+      "office": "position-012",
+      "power": "request-011"
+    },
+    {
+      "id": "B13",
+      "standing": "proposed",
+      "office": "position-013",
+      "power": "request-012"
+    },
+    {
+      "id": "B14",
+      "standing": "proposed",
+      "office": "position-014",
+      "power": "request-013"
+    },
+    {
+      "id": "B15",
+      "standing": "proposed",
+      "office": "position-015",
+      "power": "request-014"
+    },
+    {
+      "id": "B16",
+      "standing": "proposed",
+      "office": "position-016",
+      "power": "request-015"
+    }
+  ]
+}

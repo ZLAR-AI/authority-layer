@@ -1,0 +1,5 @@
+# The local CLI can write practice keys and records here.
+/var/
+__pycache__/
+*.py[cod]
+.venv/

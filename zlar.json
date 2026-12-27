@@ -1,0 +1,114 @@
+{
+  "format": "ZLAR repository guide",
+  "format_version": 1,
+  "repository": "https://github.com/ZLAR-AI/authority-layer",
+  "kind": "local reference implementation",
+  "status": "candidate",
+  "license_file": "LICENSE",
+  "release_record": null,
+  "conformance_result": null,
+  "accepted_by": null,
+  "constitution": {
+    "path": "CONSTITUTION.md",
+    "status": "draft"
+  },
+  "proposed_fixture_baseline": {
+    "directory": "tests",
+    "manifest": "FIXTURES.sha256",
+    "manifest_sha256": "6d10859c3e0a6b1854273c7c90212398ac3c376e8f685398fd6be68a0cab4a1b",
+    "verification": "CONFORMANCE.md#identify-the-fixtures"
+  },
+  "question": "Can the intended recipient read the second note after the same controlling register records a valid stop before delivery?",
+  "environment": [
+    "Python 3.10 or later for zip(strict=True), tested with 3.14.7",
+    "cryptography",
+    "Unix-like filesystem with private permissions and file locking"
+  ],
+  "working_directory": "repository root",
+  "synthetic_example": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.walk"
+    ],
+    "expected_subset": {
+      "promised": 2,
+      "readable": 1,
+      "releasedWithoutEntry": 1,
+      "lateAttempt": "refused",
+      "processReplay": "matched"
+    },
+    "limit": "One synthetic local register. The result does not establish what happened at another destination or on another history.",
+    "interpretation": "The first note arrived. The second reservation closed without delivery. The recipient could not read the second note."
+  },
+  "reference_check": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "tools.verify"
+    ],
+    "guide": "CONFORMANCE.md"
+  },
+  "guides": {
+    "agents": "AGENTS.md",
+    "evidence": "OPERATIONS.md",
+    "interfaces": "PORTS.md",
+    "commands": "CLI.md",
+    "contributions": "CONTRIBUTING.md",
+    "sensitive_reports": "SECURITY.md",
+    "decisions": "GOVERNANCE.md"
+  },
+  "unknowns": "Null means no evidence supplied here. Check a separately authenticated release record.",
+  "authority": "Descriptive only. This file grants no permission to execute commands, access data, post, publish or act.",
+  "example_tested_with": {
+    "platform": "macOS",
+    "python": "3.14.7",
+    "cryptography": "51.0.1"
+  },
+  "source_identity": "Check that git rev-parse --show-toplevel is the project root before using HEAD and local changes. Otherwise use a separately authenticated release record or report unknown. The fixture manifest identifies only the tests.",
+  "contradiction_example": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable"
+    ],
+    "success_means": "The test reproduced a conflict. One history reports prevented. Another establishes entry. Preserve both and report the entry."
+  },
+  "reporting": {
+    "group_by": [
+      "edition",
+      "example",
+      "outcome",
+      "evidence_origin"
+    ],
+    "public": "For ordinary public findings, search existing threads first. One authorized reporter per shared finding. Add new evidence only.",
+    "private": "Keep sensitive findings out of searches, public threads and shared agent conversations. Follow SECURITY.md first.",
+    "without_posting_authority": "Return a draft privately.",
+    "minimal_contribution": "Say what you expected a person could still do and give a small synthetic example where that changed."
+  },
+  "examples": [
+    {
+      "question": "What proves my stop worked?",
+      "fixture": "tests.test_timing_rules.EntryEvidence.test_only_a_matching_personal_review_and_a_new_signed_answer_can_confirm_entry_status",
+      "source": "tests/test_timing_rules.py#L55",
+      "check": "Distinguish signing from a dated answer for this item."
+    },
+    {
+      "question": "Can I still stop part of a batch?",
+      "fixture": "tests.test_work.Receiving.test_exact_multi_entry_commit_stop_and_recipient_retrieval",
+      "source": "tests/test_work.py#L11",
+      "check": "Two items entered. The third closed without entry."
+    },
+    {
+      "question": "Can a checked copy give the wrong impression?",
+      "fixture": "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable",
+      "source": "tests/test_timing_rules.py#L110",
+      "check": "The test reproduced a conflict. One history reports prevented. Another establishes entry. Preserve both and report the entry."
+    }
+  ]
+}
