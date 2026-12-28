@@ -4,13 +4,15 @@
 
 ## Preamble
 
-One person may one day put more intelligence to work than our whole civilization can command today. Another person may use none of it and live with the consequences. Human authority has to mean something for both of them.
+One person may one day direct more intelligence than our entire civilization can command today. Another may have no relationship with that person, their agents or their institution, yet live with the consequences of their decisions.
 
-We want every advance in intelligence to enlarge human freedom. The freedom to begin something we could never do alone. To discover, with people we may never meet, a way forward none of us could have imagined. To choose it, to refuse it or to ask for another.
+Human authority must mean something for both.
 
-Someone who gains the freedom to try may make the discovery that changes what intelligence can do. What will that discovery make possible for someone else?
+We want every advance in intelligence to enlarge human freedom. That includes the freedom to pursue a discovery beyond the capacity of any one person, to join others in an undertaking neither could achieve alone, to withhold agreement, to propose another course and to change a decision while it can still govern what happens.
 
-There will be people whose names we cannot put on any list today. When they arrive, will they have the means to begin something of their own? We leave this work open to them to question, test, improve and take further than we can see.
+A system can verify every signature it requires and still exclude the person whose decision matters. Who has standing to decide? How can someone whose interest was never recorded challenge that assignment? When circumstances change, whose agreement must be sought again?
+
+We leave this work open to generations whose purposes we cannot anticipate. Their freedom to question its assumptions, to surpass it and to begin work of their own is part of what we intend to preserve.
 
 ## I. Capability and authority
 
