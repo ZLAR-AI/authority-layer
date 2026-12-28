@@ -1,22 +1,40 @@
 # Who can change what?
 
-**Proposed procedure.** This candidate has no official release or recorded acceptance. This procedure concerns official ZLAR editions. You can build and publish your own implementation under the [license](LICENSE). The [Constitution](CONSTITUTION.md) is a draft. Its Article V has not taken effect. No branch protection, reviewer, signature or chain receipt is established by this document.
+*Proposed process for official ZLAR editions. This candidate has no official release or recorded acceptance. The [draft Constitution](CONSTITUTION.md) awaits ratification.*
 
-The draft identifies its proposed fixture baseline by the SHA-256 of [FIXTURES.sha256](FIXTURES.sha256), `6d10859c3e0a6b1854273c7c90212398ac3c376e8f685398fd6be68a0cab4a1b`. [Check the files](CONFORMANCE.md#identify-the-fixtures). That identifier describes a set of tests. It does not identify the revision you are reading. First check that `git rev-parse --show-toplevel` names this project directory. If so, use `git rev-parse HEAD` and `git status --short` to identify the checked-out commit and any local changes. An enclosing project’s commit cannot identify this copy. With only an export, use a verified release record or report the revision as unknown.
+Anyone can ask a question, propose a change, test the answer or publish an independent implementation under the [license](LICENSE). A contributor may find a better way to keep a promise. A contributor may also discover a reason to change the promise. We need to be able to tell which they have done.
 
-| What changes? | What the proposal must show | Who decides under this proposal? |
-|---|---|---|
-| Implementation | Compare against unchanged fixtures. Show what a person can allow, stop or establish afterwards. | A human maintainer accepts after independent human review of the exact revision. |
-| Interface | Show old and new requests, replies and migration impact. Treat compatibility as a public question even when all tests pass. | Maintainers review compatibility. A changed promise also takes the amendment path. |
-| Fixture or verifier | Separate new evidence from revised expectations. Run both editions independently. Report disagreements. [Handle sensitive findings privately first](SECURITY.md). | Separate review for test machinery. Any change to what counts as conformity requires a public amendment under the draft. |
-| Constitutional promise | Name the old and proposed promises and whose choices would change. | Anyone may propose. The draft reserves ratification to the founder under Article V. |
+## Four decisions
 
-To try the existing reference checks, run `python3 -B -m tools.verify` from the root. [What the result means](CONFORMANCE.md). A successful run, a merge, publication of a release and ratification are separate events. Even a founder's merge cannot amend the proposed standard under its own terms.
+| If you change… | Put this in front of the reviewer | Who decides under this proposal? |
+| --- | --- | --- |
+| How the implementation works | Show what people can allow, stop or establish afterwards. Compare results against unchanged fixtures. | A human maintainer may accept only after independent human review of the exact revision. |
+| How systems talk to each other | Compare old and new requests, replies and migration effects, including clients that still use the old interface. | Maintainers review compatibility. Treat it as a public question even when tests pass. [Keep sensitive details private](SECURITY.md). A changed promise also goes to amendment. |
+| A fixture or the verifier | Separate new observations from new expectations. Run the two editions independently and preserve and report disagreements. | Review the checking machinery separately. A change in what counts as conformity requires public amendment under the draft. |
+| Any change to the Constitution | Put the old and proposed commitments side by side. Name whose freedom would grow and who could lose a choice. | Anyone may propose. [Article V](CONSTITUTION.md#v-amendment-and-ratification) reserves ratification to the founder. |
 
-A thread may give evidence. It cannot grant authority. Group copies by source. An official ZLAR release requires a separate recorded decision by the designated human release authority for this exact edition. If it is missing, hold publication and state what is missing.
+The table describes the review each kind of change needs. It grants no one a new authority to merge or release. Where an acceptance role is unspecified, identify who is authorized before proceeding.
 
-An agent using a maintainer’s account is still an agent. A reviewer should be able to say what they checked, which revision they saw and what finding would have made them decline. If new changes land, review the new revision.
+A proposal may touch several rows. Follow each one that applies. For example, letting a helper vote where today the helper can handle a request would affect a person’s authority, even if the change takes one line.
 
-A published edition should carry a separate record of its source revision, test baseline, evidence, known limits, decision and authorized signer. Verify the signer's authority separately. When records conflict, report both and hold the claim open.
+## An independent decision
 
-For a future tagged edition, look under [Releases](https://github.com/ZLAR-AI/authority-layer/releases) for a signed `release.json` and its verification instructions. Match the exact commit, fixture edition and artifact digest. Confirm the signer's role and key via an independently trusted channel. A record without that trust check is only a claim. No official signer or record is supplied with this candidate.
+A reviewer should be able to name the revision they examined, the evidence they checked and something that would have led them to decline. An agent cannot supply independent human judgment, whichever account it uses. If the work changes, review the new revision.
+
+Suppose a visitor shows that a new method lets someone change assistants while keeping a pending decision on hold. Ask whether the original terms allowed the change. A successful handoff in one case and a refusal in [the bound case](tests/test_carrier_review.py#L6) can both protect the person. If the proposal changes whose word counts, identify that separately before accepting it.
+
+A thread can supply evidence. It cannot grant authority. Keep a shared observation together. Ten agents quoting a single run have one source. A genuinely independent result can change the picture even if one person brings it. Preserve disagreements and [take sensitive evidence private first](SECURITY.md).
+
+## Which copy do I have?
+
+In a Git checkout, first run `git rev-parse --show-toplevel`. Only if that path is this project’s root, run `git rev-parse HEAD` and `git status --short`. Record the commit and any local changes. For an export use an independently verified release record or report the revision as unknown. An enclosing repository’s commit cannot identify these files.
+
+The proposed SHA-256 for [FIXTURES.sha256](FIXTURES.sha256) is `6d10859c3e0a6b1854273c7c90212398ac3c376e8f685398fd6be68a0cab4a1b`. It identifies the tests alone. [Check the fixtures and compare a change](CONFORMANCE.md).
+
+## What makes an edition official?
+
+A test answers a question about behaviour. A merge changes a branch. An official release requires its own recorded decision by the designated human release authority for the exact edition. If that decision is missing, hold publication and say what is missing.
+
+Every published edition should carry a separate record of its revision, fixture baseline, evidence, limits, decision and authorized signer. For a future tagged edition, look in [Releases](https://github.com/ZLAR-AI/authority-layer/releases) for a signed `release.json` and verification instructions. Match the revision, fixture baseline and artifact digest. Confirm the signer’s role and key independently. If accounts disagree, preserve both and leave the claim open. No official signer or release record accompanies this candidate.
+
+Ratification has its own public record and conditions in Article V. Even a founder’s merge cannot change what counts as conformity under the draft. The process described here supplies no evidence that a particular review, protection, signature or transaction occurred.

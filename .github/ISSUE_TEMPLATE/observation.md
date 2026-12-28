@@ -1,11 +1,14 @@
 ---
-name: A result that surprised you
-about: Help someone else see what you saw, without needing to propose a fix.
+name: A choice, a surprise or a correction
+about: Show us what you expected and what happened. A sentence is welcome.
 ---
 
-<!-- Sensitive finding? Stop here. Use the private reporting instructions in SECURITY.md. For ordinary public observations, search existing issues first. -->
-What did you expect the person could still do?
+**Could this expose a person, their records or a way to act without permission?** Keep the details private. [Read the reporting instructions](https://github.com/ZLAR-AI/authority-layer/blob/main/SECURITY.md) before continuing.
 
-What happened? A small synthetic example is enough.
+<!-- For a public example, use invented details. Skip any prompt that does not help. -->
 
-Which edition or command did you try, if known?
+What were you trying to make possible? Who could decide? Who else felt the effect?
+
+What did you expect? What did you see instead?
+
+If you can, give one small example, a link to the passage or a command and revision. Which part did you check yourself?

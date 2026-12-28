@@ -1,0 +1,30 @@
+{
+  "title": "Make a prediction",
+  "instructions": "Choose one invented situation. Before looking up the result, record what you expect, what you think ought to happen and what evidence would change your mind. Then find the same case_id in zlar.json. If you saw the answer already, say so. This file grants no authority to run, post or act.",
+  "questions": [
+    {
+      "case_id": "Q1",
+      "situation": "Two notes are authorized. The first was delivered. The courier left a draft and stepped away. The ordinary list is courier, second person, machine. The request adds no restriction on carriers. The machine has the exact handoff record. Can it take over now? What could let it finish later?"
+    },
+    {
+      "case_id": "Q2",
+      "situation": "Three carriers are enrolled. Compare two requests with extra terms. One binds the first carrier by name and that carrier steps away. The other binds the exact order of all three and a person reports that the first is unable to continue. In which case, if either, can the operator appoint the second carrier?"
+    },
+    {
+      "case_id": "Q3",
+      "situation": "A successor is getting ready. Before the successor takes custody, the holder ends the work at the register. What should happen to the pending handoff and to the reserved item?"
+    },
+    {
+      "case_id": "Q4",
+      "situation": "A delivery is agreed. Supplies would still be above the minimum. A third person is now recorded as depending on them. Can the delivery go ahead on the first review? What can the third person see or decide?"
+    },
+    {
+      "case_id": "Q5",
+      "situation": "A person is relying on a summary of a summary. A second reader has ended their reliance on the original. The original statement is disputed. Who should hear about it? What could each do with the old view?"
+    },
+    {
+      "case_id": "Q6",
+      "situation": "Compare two trials. In one you skip a practice session. In another you rehearse three refusals and keep them. What difference would you expect in the live account and the audit? What could this comparison never tell you?"
+    }
+  ]
+}

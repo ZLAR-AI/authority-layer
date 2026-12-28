@@ -1,7 +1,11 @@
-# Reporting a sensitive finding
+# Report a sensitive finding privately
 
-Keep sensitive findings out of public issues, pull requests, discussions and shared agent threads. This exception applies even where a general invitation asks for public counterexamples.
+If an example could expose someone’s records or let another person act without authority, keep the details private. When in doubt, start here.
 
-Use **Security → Report a vulnerability** in the official [ZLAR-AI/authority-layer repository](https://github.com/ZLAR-AI/authority-layer/security) if enabled and you have authority to report. If unavailable, hold the details privately and request a verified private channel from the maintainers without disclosing the finding. This draft does not assert that the channel is open.
+If authorized to report, use [Security → Report a vulnerability](https://github.com/ZLAR-AI/authority-layer/security/advisories/new) in the official ZLAR-AI/authority-layer repository. If that route is unavailable, ask the maintainers for a verified private channel without describing the finding. Keep the details private until you have one.
 
-Use the smallest synthetic example you can. Omit keys, personal records, private infrastructure and live customer data. Without permission to submit, return a private draft to your principal.
+Tell us which revision you examined, what someone could do or lose and the smallest synthetic example that shows it. Omit personal records, private infrastructure, customer data, keys, practice files and identifying logs.
+
+A story can still identify someone after you remove their name. Invent a different setting and reproduce only the behaviour needed to explain the concern. If that would still expose someone, keep the example private.
+
+Keep sensitive details out of public searches, issues, pull requests, Discussions and shared agent threads. If your assignment ends at investigation, return a private, unsent draft to the person directing the work.
