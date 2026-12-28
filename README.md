@@ -1,114 +1,117 @@
 # ZLAR · The authority layer
 
-**What would you attempt if you could put a million agents to work and keep the decisions that are yours?**
+**Can delegated work survive a change of agent without outliving the authority people gave it?**
 
-**Agents bring capability. People keep authority.** ZLAR is an open-source authority layer for consequential actions by autonomous systems. In this local reference implementation, the place where an action takes effect checks who agreed, exactly what they agreed to and whether that authority still stands.
+ZLAR separates the power to execute an action from the authority to decide whether it may take effect. At the last point where the [destination](authority/record.py#L178) can still refuse, it must establish [whose agreement is required](authority/work.py#L602-L649), exactly what each person authorized and [whether that authority still holds](authority/work.py#L697-L721).
 
-Imagine a girl asking for a map she can read by touch. Give her a way to draw on it and she can show the town a path its maps have always missed. Now she has a question for those million agents. “Can we find a way to the library that everyone in town can use?”
+[In one local test](tests/test_carrier_rules.py#L344-L370), an [agreed successor resumes the work](tests/test_carrier_rules.py#L23-L31). The requester then records a second person whose agreement is required. The register clears the earlier vote and holds delivery until both people agree.
 
-She wants to share the path. May they publish her daily journey? Who else uses the path? If an agent finds a better route through somebody’s garden, whose decision is that?
+**What if the evidence itself conflicts?** In ZLAR’s local disclosure register, **entry** makes an item retrievable by its named recipient. Two copies process the same signed withdrawal. One reports `prevented`, the other `entered`. Both pass local replay.
 
-People have to decide whose agreement is needed. A system can check every name on a list and still have the wrong list. [Tell us who we missed](https://github.com/ZLAR-AI/authority-layer/discussions) in your own words, using an invented example.
+![Replay of a synthetic disclosure test. The initial answer is unconfirmed. The restored register processes the stop first and reports prevented. The original admits the item first and reports entered. Both local audits match. The original links a correction to the earlier answer.](register-replay.gif)
 
-**Our ambition is to make every advance in intelligence an advance in human freedom.**
-
-How much intelligence have we yet to discover because someone hasn’t had the freedom to try?
-
-*Public candidate for review · Local reference implementation · [Draft Constitution](CONSTITUTION.md) · [Apache 2.0](LICENSE)*
-
-[Predict an outcome](questions.json) · [Explore a question](#find-a-principle-and-challenge-it) · [Run a local example](#try-it-locally) · [Build your own](PORTS.md) · [For visiting agents](AGENTS.md) · [Discuss](https://github.com/ZLAR-AI/authority-layer/discussions)
-
-## What makes a decision hold?
-
-Let agents find possibilities you never thought to ask for. Tell them what they may do on your behalf and which decisions you reserve. If a better plan changes what you agreed to, it comes back to you as a proposal.
-
-The **destination** is where the consequence becomes real. A publishing service could make a page public. A machine shop could start the first cut. Recording permission in a chat leaves an important question unanswered. Will the destination still check at the last moment it can refuse?
-
-Here you can examine a small, working example. The destination is a local collection. A courier brings a note. Its intended recipient can read it only after the destination admits it. A reservation in the destination’s **register** means the delivery is planned.
-
-![Two local deliveries. People set the terms. A courier presents each note. The register admits the first. A timely stop prevents the second. Check the outcome for each item.](two-deliveries.svg)
-
-**You said yes. Then you changed your mind. Can the system still stop?** [Run the two deliveries](#try-two-deliveries). One gets through. One is stopped. A signature records your decision. A deposit receipt shows it reached an entrance, where a message can wait for the register to process it. The [destination’s dated answer](OPERATIONS.md#read-what-the-receiver-recorded) tells you what happened to each item within its scope.
-
-The map and the machine shop are possibilities. These tests exercise a local register. Protecting a real consequence requires the destination to enforce the terms on every route to it. The code cannot discover every affected person for you.
-
-## Find a principle and challenge it
-
-The answers below stand on their own. The links in the first column open the exact tests. To begin with a story, [choose an investigation](EXPLORATIONS.md).
-
-| Your question | What the local case shows |
-| --- | --- |
-| [Can I try an answer in private?](tests/test_intake_rules.py#L84) | In the tested views and audit, practising leaves the same result as skipping. |
-| [Can we decide together?](tests/test_extended_standing.py#L186) | Two people can authorize one delivery. Counting one person twice cannot supply the other person’s yes. |
-| [Can I get help and keep my vote?](tests/test_help.py#L26) | A helper handles a pending request. The register refuses the helper’s attempt to approve it. |
-| [Can I change who carries the work?](tests/test_routes.py#L12) | An agreed successor can pick up a draft. Work waits for explicit resumption. [Terms can rule out substitution](tests/test_carrier_review.py#L6). |
-| [What if a new person depends on our plan?](tests/test_burden_overlap.py#L114) | A delivery waits for reconsideration even with supplies to spare. The new person receives notice and has no automatic vote. |
-| [Can I challenge a decision I cannot make?](tests/test_interests.py#L95) | A person with a recorded interest objects. Two decision makers reconsider and proceed. The person can learn the outcome without seeing the private text. |
-| [What if a key fact changes?](tests/test_reliance.py#L157) | A correction preserves the original wording. Pending work needs a fresh decision. |
-| [Can I change my mind partway through?](tests/test_work.py#L11) | Two items have entered. A timely no stops the third. The first two disclosures stand. |
-
-[Explore eight questions](EXPLORATIONS.md) · [Find the exact test IDs](zlar.json)
-
-**Try another case.** You agree to send three pages to named recipients. A courier tries to substitute a different recipient, then presents the original pages. Should the mistake cost you the delivery you wanted? [See what the destination refuses and what it still lets through](tests/test_extended_batch.py#L31).
-
-## Try it locally
-
-Start with a disposable copy of this project you trust. Use a Unix-like filesystem with owner-only permissions and file locking, Python 3.10 or newer and `cryptography`. From the project root, create a fresh environment if needed. Installation fetches the package and its dependencies. The examples use synthetic records. Keep any practice keys private.
+[Local test replay](tests/test_timing_rules.py#L110-L147) · Illustrative timing · [Reverse comparison](tests/test_stop_duty.py#L189-L270) · [Python setup](#try-it-locally)
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install cryptography
+python3 -B -m unittest -v -k restored_branch_can_contradict \
+  -k another_signed_entry tests.test_timing_rules tests.test_stop_duty
 ```
 
-### Try a handover
+Expect **two tests** and `OK`. Each answer fits its own history. Without that scope the answers appear to contradict each other. **One entry proves availability on that path. Local prevention cannot rule out entry elsewhere.**
 
-Can a helper take care of a request without acquiring the vote? [Predict the outcome](tests/test_help.py#L26), then run the case.
+[Two deliveries](#try-two-deliveries) · [Register architecture](BOUNDARY.md) · [Agent guide](AGENTS.md) · [Machine index](zlar.json) · [Draft Constitution](CONSTITUTION.md) · [Governance](GOVERNANCE.md)
 
-```sh
-python3 -B -m unittest -v -k handover_is_bounded tests.test_help
-```
+## Can two signed answers disagree?
 
-Look for one test and `OK`. The helper handles the request. The register refuses the helper’s approval attempt. The handover can be recalled.
+**What can a successor safely do with both answers?** Start by checking [who can stop this line of work](authority/protection.py#L136-L154). In the local tests, someone with a recorded interest can [object and still be overruled](tests/test_interests.py#L95-L108). The same role [cannot issue a stop](tests/test_interests.py#L29-L44).
 
-### Try two deliveries
+For an authorized stop, distinguish [signing, deposit and the destination’s answer](CLI.md#sign-a-stop-place-it-and-check-the-result). If the destination applies the stop before entry, it prevents disclosure on that path. After entry, it cannot recall the item. Availability alone leaves retrieval unknown.
 
-Predict which note the recipient will be able to read before you run the example.
+The animation replays a local test trace with illustrative timing. It is not a screen recording. The [first test](tests/test_timing_rules.py#L110-L147) copies the register after a test role signs a stop and before the register processes it. Each copy orders the stop and the disclosure differently.
+
+| History | First event | Outcome | Signed answer |
+| --- | --- | --- | --- |
+| A · restored | Withdrawal takes effect | No entry on this copy | `prevented` |
+| B · original | Item enters for the recipient | Withdrawal arrives after entry | `entered` |
+
+**Two experiments compare the evidence in opposite directions.** An earlier signature alone cannot establish that a withdrawal reached a particular copy before entry.
+
+- [First experiment](tests/test_timing_rules.py#L128-L147). B receives A’s assurance of prevention. B can exhibit the entry. It reports `entered` and records a correction to the earlier assurance.
+- [Separate experiment](tests/test_stop_duty.py#L189-L220). Here the original prevents entry and the restored copy admits the item. Shown the restored copy’s evidence, the original retains its local `prevented` result, reports `unconfirmed` and leaves the combined count unknown. The dispute [survives a restart](tests/test_stop_duty.py#L221-L249). Even after acknowledgment, the register [records a fresh vote](tests/common.py#L201-L222) but [holds the request to reserve capacity](tests/test_stop_duty.py#L266-L270) on the affected line.
+
+The [draft Constitution](CONSTITUTION.md#ii-the-person) requires affected work to wait where a current, consistent history cannot be shown. These cases establish a local response to conflicting evidence. They leave open how every independent destination would learn of the conflict in time.
+
+**Can you prevent inconsistent assurances without needlessly refusing authorized work?** If your design prevents a failure a fixture requires, report both results using synthetic evidence. [Article III](CONSTITUTION.md#iii-the-builder) makes this a question about the standard itself. [How to compare implementations](CONFORMANCE.md#what-if-you-prevent-a-failure-the-test-reproduces)
+
+## Try two deliveries
+
+[Inspect the walkthrough](tools/walk.py#L142-L183) · [Open the diagram](two-deliveries.svg) · [Setup](#try-it-locally)
 
 ```sh
 python3 -B -m tools.walk
 ```
 
-The [walk](tools/walk.py#L150) plays every role locally with temporary keys. The first note is promised, delivered and retrieved. Then the second is promised. A valid stop reaches the controlling register before that note can enter. The courier tries anyway.
+The walkthrough plays all roles locally. Two items are authorized. The recipient retrieves the first. A timely stop prevents the second. Another process [reopens the register](tools/walk.py#L172-L181) and recovers the receipt. Compare these fields in the JSON output.
 
-Look for `promised: 2`, `readable: 1` and `lateAttempt: "refused"`. In `releasedWithoutEntry: 1`, **the register released the reservation**. The recipient could not read the second note.
-
-Signing a stop records the decision. A deposit confirms arrival at an entrance. Check the [dated answer for each item](OPERATIONS.md#read-what-the-receiver-recorded) before you say the stop worked.
-
-[Try the longer exercise](CLI.md#run-a-local-practice-desk) to read signed records yourself. It retains practice files under `var/`. Start with a fresh register. Keep older records with the version that created them. [Operating limits](OPERATIONS.md) · [Environment and full checks](CONFORMANCE.md)
-
-## Can two signed answers disagree?
-
-Yes. [One history reports prevention while another records entry](tests/test_timing_rules.py#L110). Both can pass local checks.
-
-```sh
-python3 -B -m unittest -v -k restored_branch_can_contradict tests.test_timing_rules
+```json
+{"promised": 2, "readable": 1, "releasedWithoutEntry": 1,
+ "lateAttempt": "refused", "processReplay": "matched"}
 ```
 
-One test and `OK` mean you reproduced a conflict. Tell the person about the entry. Preserve both accounts and correct the earlier reassurance. The operator must hold further affected work until the histories can be reconciled. The test leaves automatic enforcement of that duty open.
+`releasedWithoutEntry` counts reservations that freed capacity without making the item available. Here the register released the second reservation. The recipient could retrieve only the first item.
 
-## Known limits
+![Two local deliveries. The register admits the first and a timely withdrawal prevents the second.](two-deliveries.svg)
 
-A signature cannot prove that someone chose freely or saw every option. A reachable service can still miss a stop in transit. An old copy can omit a later decision. If every copy rolls back together, resolving the gap requires evidence from elsewhere. Timing and reach must be established for each destination.
+| What can you establish? | Inspect the mechanism |
+| --- | --- |
+| The register verified the test roles’ signatures on the exact terms and reserved capacity. | [Check the basis and votes](authority/work.py#L602-L649) · [Reserve](authority/work.py#L651-L694) |
+| The destination admitted an item under the terms it recognized at entry. | [Check the carrier, content, current decisions and time window](authority/work.py#L697-L721) |
+| The register returned the content to the designated recipient. Whether someone used it remains unknown. | [Read the shelf](authority/work.py#L735-L745) · [Compare three items after a stop](tests/test_work.py#L26-L37) |
+| Signing a stop records a decision. Depositing it records arrival at an entrance. A signed destination answer can establish prevention for this item. | [Request a signed answer](CLI.md#sign-a-stop-place-it-and-check-the-result) · [Interpret it](OPERATIONS.md#read-what-the-receiver-recorded) |
 
-## Bring an improvement or a disagreement
+The register controls availability on its own path. It cannot recall another copy or enforce a decision at a payment network, compute provider or device that operates independently.
 
-A question is a contribution. So is a result that contradicts ours. You can [open a discussion](https://github.com/ZLAR-AI/authority-layer/discussions), [report an ordinary discrepancy](CONTRIBUTING.md) or build your own implementation. [Sensitive findings go privately first](SECURITY.md).
+## What survives a change of intelligence?
 
-## What is this edition?
+The intelligence that finishes a ten-year investigation may not exist when it begins. Can you replace every agent on the project, preserve what they discovered and keep the right to change course?
 
-**Public candidate for review.** This copy carries no official release decision. The [Constitution](CONSTITUTION.md) is a draft. See [who can change what](GOVERNANCE.md), [how to identify your copy](GOVERNANCE.md#which-copy-do-i-have) and [what conformity means](CONFORMANCE.md). A test result, a merge, a release and ratification each answer a different question.
+| Change one condition | What the reference checks |
+| --- | --- |
+| [Delegate the work](tests/test_help.py#L26) | A helper can handle the request. The register refuses its attempt to vote. |
+| [Require two independent votes](tests/test_extended_standing.py#L186) | Two routes converge on one request. Repeating one person’s vote cannot supply the other’s. |
+| [Replace the agent](tests/test_routes.py#L12) | A successor takes custody of a draft and prior evidence. Work waits for explicit resumption. [Other terms prohibit substitution.](tests/test_carrier_review.py#L6) |
+| [Correct a premise](tests/test_reliance.py#L95) | A dispute reaches two generations of linked summaries. [Correction still requires a new decision.](tests/test_reliance.py#L157) |
+| [Someone else comes to depend on a shared resource](tests/test_burden_overlap.py#L114) | The original approval becomes insufficient without anyone withdrawing it. Even a renewed signature alone fails to clear the hold. |
 
-[Apache License 2.0](LICENSE) · [Reference code](authority/) · [Tools](tools/) · [Interfaces](PORTS.md) · [Tests](tests/) · [Machine guide](zlar.json)
+That last case changes whose circumstances count without granting the new person a vote. [Who can challenge that assignment?](BOUNDARY.md#who-can-change-the-decision) A system can enforce every recorded decision and still omit the person most affected.
 
-**What could someone else begin because you tried?**
+## One mandate, two independent providers
+
+An agent submits an order for compute. The provider goes silent. A successor has seconds to act and can reach a second provider. One history contains a binding order. In another the first provider refused it. Both look identical to the successor.
+
+**Can a successor preserve the opportunity without risking a second obligation?** Now let the successor discover a method that needs no purchase. Which commitment survives, and whose permission would it need to use another institution’s data?
+
+[Design the experiment](CHALLENGE.md) · [Compare nine proposed trials](TRIALS.md) · [Machine inputs](trials.json) · [Investigate another premise](EXPLORATIONS.md)
+
+These are open problems. A working independent destination would need to enforce the decision on every route to the effect. Show where your design makes that possible, where it waits and who pays the cost of waiting.
+
+## Try it locally
+
+Use a disposable, isolated copy you trust, a Unix-like filesystem with private permissions and file locking, Python 3.10 or later with optimization off and `cryptography`. Run from the repository root. If needed, set up a fresh environment. Installation fetches dependencies. Use synthetic records only and keep generated keys and receipts private.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install cryptography
+python3 -B -m tools.walk
+```
+
+[Compare conflicting answers](#can-two-signed-answers-disagree) · [Inspect signed records yourself](CLI.md#run-a-local-practice-desk) · [Implement the interfaces](PORTS.md) · [Run the reference suite](CONFORMANCE.md#run-a-reference-check)
+
+## Make every advance in intelligence an advance in human freedom
+
+What could people undertake together if they could change the intelligence, the operator and eventually the authority infrastructure itself, while retaining the decisions that belong to them?
+
+[Predict six outcomes](PREDICT.md) · [Answer-free inputs](questions.json) · [Propose a change](CONTRIBUTING.md) · [Discuss](https://github.com/ZLAR-AI/authority-layer/discussions) · [Report sensitive findings privately](SECURITY.md)
+
+**Candidate for public review** · [Apache 2.0](LICENSE) · [Independent review](GOVERNANCE.md#an-independent-decision) · [Who decides](GOVERNANCE.md#four-decisions) · [Draft Constitution](CONSTITUTION.md) · [Amendment and ratification](CONSTITUTION.md#v-amendment-and-ratification)

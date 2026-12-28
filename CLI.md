@@ -1,7 +1,8 @@
 # ZLAR at the command line
 
-You approve two deliveries. Before the courier brings the second note,
-you withdraw permission. Can the recipient still read it?
+[Run the conflicting histories](README.md) · [Follow the delivery code](authority/work.py#L697-L721) · [Check a signed answer](authority/screen.py#L135)
+
+Reproduce one disclosure and one effective withdrawal. Compare the reservation, the recipient’s ability to retrieve the item and the destination’s account. Then [run a case where histories disagree](README.md#can-two-signed-answers-disagree).
 
 Follow [the setup instructions](README.md#try-it-locally). Work from the
 root of a disposable, isolated checkout. Use Python 3.10 or later,

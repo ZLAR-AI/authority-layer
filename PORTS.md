@@ -1,7 +1,8 @@
-# Ports
+# Destination interfaces
 
-Use these Python interfaces to build a client for people who want to
-entrust work to an agent together. In the [three-item test](tests/test_work.py#L11),
+[Operation index](ports/operations.json) · [Register](authority/record.py#L178) · [Delivery](authority/work.py#L697-L721) · [Status inquiry](authority/screen.py#L236) · [Decision path](BOUNDARY.md)
+
+These Python interfaces let people entrust work to an agent together. In the [three-item test](tests/test_work.py#L11),
 the local register holds the first attempt to reserve the items because
 only one person has agreed. Even after both agree, it refuses a request
 that changes the basis of their decision. The exact reservation succeeds.
@@ -45,9 +46,9 @@ the [signed review and a separate `stop-status` inquiry](authority/screen.py).
 
 **Can your new implementation finish someone else’s work?**
 
-Imagine a surveyor agrees to share two pages of a private land survey.
-The first page reaches the collection. The courier steps away. Your new
-client can prepare the second delivery. Which carrier may sign it?
+A publisher authorizes two disclosures to a named recipient. The register
+admits the first item. The carrier steps away before the second. A replacement
+client can construct the next request. Whose signature will the register accept?
 
 [Comparing implementations](CONFORMANCE.md#compare-a-change) checks how
 the software behaves. Passing those tests gives a new agent no place in
@@ -81,6 +82,8 @@ requires a fresh decision. If the person with authority
 [stops the work during handover](tests/test_carrier_rules.py#L372), the
 register releases the reservation and refuses the next carrier’s attempt
 to take custody.
+
+Before moving work to another destination, distinguish [a lost local reply](tests/test_extended_movement.py#L39) from [incompatible histories](tests/test_timing_rules.py#L110). Retrieving an earlier receipt at one register cannot establish that every other route has closed. [Design a two-provider comparison](CHALLENGE.md).
 
 ## Register interfaces
 

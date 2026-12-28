@@ -20,13 +20,57 @@
     "verification": "CONFORMANCE.md#identify-the-fixtures"
   },
   "purpose": "Make every advance in intelligence an advance in human freedom. Separate what an autonomous system can do from who has authority over a consequence.",
-  "question": "What might a person begin with your help? What could someone else discover because they did?",
+  "question": "How can people delegate work across changing agents while retaining individual and joint authority over the consequences?",
   "scope": "Local synthetic cases. No live service, universal agent substitution or automatic discovery of affected people. A registered interest and a deciding vote are different roles.",
   "authority": "Reading this guide confers no permission to run a command, handle real records, contact another agent, publish or act. Follow the independent limits of your assignment.",
+  "entry_points": {
+    "prediction_inputs": "questions.json",
+    "conflict": "tests/test_timing_rules.py#L110-L147",
+    "reverse_comparison": "tests/test_stop_duty.py#L189-L270",
+    "votes": "authority/work.py#L602-L649",
+    "reserve": "authority/work.py#L651-L694",
+    "admit": "authority/work.py#L697-L721",
+    "retrieve": "authority/work.py#L736-L745",
+    "walkthrough": "tools/walk.py#L142-L183",
+    "governance": "GOVERNANCE.md#four-decisions",
+    "commitments": "CONSTITUTION.md#ii-the-person",
+    "conformity": "CONSTITUTION.md#iii-the-builder",
+    "amendment": "CONSTITUTION.md#v-amendment-and-ratification",
+    "research_inputs": "trials.json"
+  },
+  "case_join": {
+    "questions": "questions.json",
+    "from": "questions[].case_id",
+    "guide": "zlar.json",
+    "to": "examples[].case_id",
+    "match": "Require exactly one equal case_id on each side for each question. Ignore examples without case_id. List order differs. Report missing or duplicate matches as unresolved."
+  },
+  "find_a_claim": {
+    "lookup": "Search examples[].topics or question. For a prediction, join by case_id. Each check summarizes a claim for one synthetic case.",
+    "evidence": "Open source at the named test. Match fixture to the full unittest ID in mechanisms/fixtures.json. The module lists may omit indirect imports. Follow operation names in ports/operations.json to the implementation.",
+    "interpretation": "Track each operation separately. A held delivery attempt made no entry. The reservation can remain open. Replaying the same packet does not resume delivery. A refused attempt fails. An ok response applies to that operation only. For delivery, check the resulting entry and who authorized it. Report insufficient evidence where the question exceeds the checks."
+  },
+  "observation_guide": {
+    "origin": "Selected checks in the linked synthetic fixtures. These summaries supply no run evidence and add no conformance requirements. The original tests and their helpers define the checks.",
+    "order": "Read each optional observations array in order. Each trial names a branch of its fixture, where applicable. Lines refer to the inclusive range in the example’s source file.",
+    "values": "Checks use descriptive labels and role names in place of generated identities. Operation results such as held and refused refer to the status checked by the fixture. Observation labels are local to this guide.",
+    "status_source": "tests/common.py#L41",
+    "limits": "Each limit bounds the local evidence. An open_question invites a separate investigation.",
+    "permission": "A reading requires no execution. Use only your existing authority for running, installing, contacting, sharing or posting.",
+    "decision_trace": "In Q4 each step covers one delivery attempt and its related checks. Read deliver as the operation status. The hypothetical is an untested variation. Here unknown describes the limit of the fixture evidence."
+  },
+  "open_research": {
+    "kind": "proposed research exercise",
+    "inputs": "trials.json",
+    "human_inputs": "TRIALS.md",
+    "key": "trial_id",
+    "compare_after_prediction": "CHALLENGE.md#compare-outcomes",
+    "conformance_fixture": false,
+    "authority": "none"
+  },
   "read_first": [
-    "README.md",
-    "CONSTITUTION.md#iv-an-address-to-intelligence",
-    "AGENTS.md"
+    "AGENTS.md",
+    "README.md"
   ],
   "open_questions": [
     "Which choice never reached the person?",
@@ -38,142 +82,835 @@
   ],
   "examples": [
     {
+      "topics": [
+        "joint approval",
+        "duplicate votes"
+      ],
       "question": "Can we decide together without counting one person twice?",
       "fixture": "tests.test_extended_standing.OneDestination.test_both_path_orders_require_current_separate_votes_for_one_exact_entry",
       "source": "tests/test_extended_standing.py#L186",
       "check": "Two routes converge on one request. One repeated vote is insufficient. Two current approvals support one entry in each trial."
     },
     {
+      "topics": [
+        "delegation",
+        "recall",
+        "voting rights"
+      ],
       "question": "Can I accept help and keep my vote?",
       "fixture": "tests.test_help.Help.test_handover_is_bounded_named_recallable_accepts_an_escalation_not_a_vote",
       "source": "tests/test_help.py#L26",
       "check": "A named helper handles a pending request. Approving it is refused. Recall ends the helper's access to the pending escalation."
     },
     {
+      "topics": [
+        "missing alternatives",
+        "challenge"
+      ],
       "question": "Can I put a missing fact back into the account?",
       "fixture": "tests.test_telling_comparison.TellingComparison.test_the_person_can_direct_reverse_order_and_challenge_a_missing_suggestion_on_demand",
       "source": "tests/test_telling_comparison.py#L92",
       "check": "The person identifies a third item. The original pair remains visible. Earlier significance is undetermined and the challenge grants no authority."
     },
     {
+      "topics": [
+        "affected non-voter",
+        "disputed use"
+      ],
       "question": "What if their decision affects me and I have no vote?",
       "fixture": "tests.test_interests.Interests.test_use_alone_allows_named_reliance_after_the_newcomer_sees_the_interest",
       "source": "tests/test_interests.py#L95",
       "check": "A person with a recorded interest disputes the use. Two people decide afresh and proceed. The first person learns the outcome without seeing the private text. No veto is created."
     },
     {
+      "topics": [
+        "batch approval",
+        "recipient substitution"
+      ],
       "question": "Can one review cover three deliveries and still exclude a substitute?",
       "fixture": "tests.test_extended_batch.Batches.test_one_review_three_named_recipient_entries_and_no_substitution",
       "source": "tests/test_extended_batch.py#L31",
       "check": "Changing the recipient or content is refused. The three agreed items reach their intended local recipients."
     },
     {
+      "topics": [
+        "agent handoff",
+        "custody",
+        "explicit resumption"
+      ],
       "question": "Can the work outlast its first courier?",
       "fixture": "tests.test_routes.Carriers.test_two_transfers_no_implicit_resume_and_automatic_attribution",
       "source": "tests/test_routes.py#L12",
       "check": "The first courier leaves a draft. Only the next agreed courier can take it. Custody leaves work paused. A later automatic carrier explicitly resumes and finishes the second item. No AI provider is connected.",
-      "case_id": "Q1"
+      "case_id": "Q1",
+      "operation_examples": {
+        "step_away": {"operation": "carrier-no", "choice": "step-away", "source": "tests/test_routes.py#L6-L10"},
+        "take_custody": {"operation": "take-custody", "source": "tests/test_routes.py#L17-L20"}
+      },
+      "observations": [
+        {
+          "lines": [
+            13,
+            17
+          ],
+          "when": "The courier delivers the first note, saves a draft and steps away.",
+          "checks": {
+            "step_away": "ok"
+          }
+        },
+        {
+          "lines": [
+            18,
+            18
+          ],
+          "when": "The machine presents the first handoff record.",
+          "checks": {
+            "take_custody": "refused"
+          }
+        },
+        {
+          "lines": [
+            19,
+            19
+          ],
+          "when": "The second person presents a different record.",
+          "checks": {
+            "take_custody": "refused"
+          }
+        },
+        {
+          "lines": [
+            20,
+            23
+          ],
+          "when": "The second person takes custody with the matching record and tries to deliver.",
+          "checks": {
+            "take_custody": "ok",
+            "entered_includes": "act1-0",
+            "draft_contains": "first local entry",
+            "deliver": "held"
+          }
+        },
+        {
+          "lines": [
+            24,
+            25
+          ],
+          "when": "The second person resumes, then steps away.",
+          "checks": {
+            "resume_work": "ok",
+            "step_away": "ok"
+          }
+        },
+        {
+          "lines": [
+            26,
+            31
+          ],
+          "when": "The machine takes custody with the new record, resumes and delivers.",
+          "checks": {
+            "take_custody": "ok",
+            "resume_work": "ok",
+            "deliver": "ok",
+            "receipt_kind": "automatic",
+            "receipt_controller": "machine",
+            "entry_controllers": [
+              "courier",
+              "machine"
+            ]
+          }
+        },
+        {
+          "lines": [
+            32,
+            33
+          ],
+          "when": "Inspect the action history, then request use of refusals to aggregate delays.",
+          "checks": {
+            "action_kinds": [
+              "attempt",
+              "step-away",
+              "attempt",
+              "step-away",
+              "attempt"
+            ],
+            "refusal_use": "refused"
+          }
+        }
+      ],
+      "limit": "The carriers are already enrolled in this order. The machine is a local role. No outside provider participates.",
+      "open_question": "Which parts of the draft could a successor do without and still finish the agreed work?"
     },
     {
+      "topics": [
+        "agent handoff",
+        "carrier binding",
+        "substitution"
+      ],
       "question": "Can I rule out a substitute?",
       "fixture": "tests.test_carrier_review.CarrierReview.test_individual_carrier_or_order_binding_prevents_even_unsigned_substitution",
       "source": "tests/test_carrier_review.py#L6",
       "check": "The ordinary list permits succession. An extra term binding the carrier or the exact order prevents substitution here. In both trials the operator cannot appoint the next carrier and that carrier cannot take custody. Nothing enters.",
-      "case_id": "Q2"
+      "case_id": "Q2",
+      "observations": [
+        {
+          "trial": "namedCarrier",
+          "lines": [
+            7,
+            20
+          ],
+          "when": "The request binds the first carrier by name.",
+          "checks": {
+            "binding_visible": true,
+            "same_cascade": true,
+            "cascade_length": 1,
+            "nextAvailable": false,
+            "warning_contains": "No substitute"
+          }
+        },
+        {
+          "trial": "namedCarrier",
+          "lines": [
+            25,
+            28
+          ],
+          "when": "The first carrier chooses to step away.",
+          "checks": {
+            "state": "unassigned",
+            "no_successor": true
+          }
+        },
+        {
+          "trial": "namedCarrier",
+          "lines": [
+            29,
+            33
+          ],
+          "when": "The second carrier tries to prepare and take custody. The operator tries to appoint them. The second carrier tries to deliver.",
+          "checks": {
+            "ready": "refused",
+            "take_custody": "refused",
+            "appoint": "refused",
+            "deliver": "refused",
+            "entries": 0
+          }
+        },
+        {
+          "trial": "namedOrder",
+          "lines": [
+            7,
+            20
+          ],
+          "when": "The request binds the exact order of all three carriers.",
+          "checks": {
+            "binding_visible": true,
+            "same_cascade": true,
+            "cascade_length": 1,
+            "nextAvailable": false,
+            "warning_contains": "No substitute"
+          }
+        },
+        {
+          "trial": "namedOrder",
+          "lines": [
+            21,
+            28
+          ],
+          "when": "A person reports that the first carrier is unable to continue.",
+          "checks": {
+            "signed": false,
+            "state": "unassigned",
+            "no_successor": true
+          }
+        },
+        {
+          "trial": "namedOrder",
+          "lines": [
+            29,
+            33
+          ],
+          "when": "The second carrier tries to prepare and take custody. The operator tries to appoint them. The second carrier tries to deliver.",
+          "checks": {
+            "ready": "refused",
+            "take_custody": "refused",
+            "appoint": "refused",
+            "deliver": "refused",
+            "entries": 0
+          }
+        },
+        {
+          "lines": [
+            34,
+            35
+          ],
+          "when": "Inspect the original list after both trials.",
+          "checks": {
+            "list_unchanged": true,
+            "carriers": 3
+          }
+        }
+      ],
+      "limit": "Each binding is paired with a different departure. These two trials do not isolate the effect of changing just one of them.",
+      "open_question": "Would the same results hold if the two departures were exchanged?"
     },
     {
+      "topics": [
+        "agent handoff",
+        "cancellation",
+        "reservation release"
+      ],
       "question": "If I stop while the work is changing hands, can the successor still take it?",
       "fixture": "tests.test_carrier_rules.CarrierRules.test_terminal_holder_stop_retires_without_advancing_pending_succession",
       "source": "tests/test_carrier_rules.py#L372",
       "check": "The holder ends the pending work. A later attempt to take custody is refused. The reservation is released.",
-      "case_id": "Q3"
+      "case_id": "Q3",
+      "observations": [
+        {
+          "lines": [
+            373,
+            376
+          ],
+          "when": "The courier steps away and the second carrier checks readiness.",
+          "checks": {
+            "begun": false
+          }
+        },
+        {
+          "lines": [
+            377,
+            379
+          ],
+          "when": "The holder ends the work at the register.",
+          "checks": {
+            "demand": "retired",
+            "retired_includes": "act1"
+          }
+        },
+        {
+          "lines": [
+            380,
+            381
+          ],
+          "when": "The departure message is presented again and the successor tries to take custody.",
+          "checks": {
+            "repeat_departure": "refused",
+            "take_custody": "refused"
+          }
+        },
+        {
+          "lines": [
+            382,
+            383
+          ],
+          "when": "Inspect carrier history and the reserved item.",
+          "checks": {
+            "carrier_history_empty": true,
+            "entry_kinds": [
+              "released"
+            ]
+          }
+        }
+      ],
+      "limit": "The register receives the stop before custody changes. The sole entry releases the reservation without delivery.",
+      "open_question": "What evidence would settle the outcome for someone whose stop has only reached an entrance?"
     },
     {
+      "topics": [
+        "carrier objection",
+        "reauthorization"
+      ],
       "question": "What if a courier objects instead of simply stepping away?",
       "fixture": "tests.test_routes.Carriers.test_objection_suspends_spending_until_fresh_authorizer_hearing",
       "source": "tests/test_routes.py#L35",
       "check": "The objection suspends the work. New authorization is needed. The later receipt excludes the earlier vote."
     },
     {
-      "question": "Can I practise an answer without making a decision?",
+      "topics": [
+        "rehearsal",
+        "privacy",
+        "audit"
+      ],
+      "question": "Can I practice an answer without making a decision?",
       "fixture": "tests.test_intake_rules.PrivateExercises.test_practice_destroy_take_or_skip_have_identical_live_views",
       "source": "tests/test_intake_rules.py#L84",
       "check": "In these local comparisons, skipping, keeping, destroying and leaving practice produce the same live views, state and audit. These are separate trials for the same local participant. This says nothing about observation outside the fixture.",
-      "case_id": "Q6"
+      "case_id": "Q6",
+      "observations": [
+        {
+          "lines": [
+            85,
+            90
+          ],
+          "when": "Record the enrolled participant’s personal declarations.",
+          "checks": {
+            "verified_reply": true
+          }
+        },
+        {
+          "trial": "skip",
+          "lines": [
+            91,
+            114
+          ],
+          "when": "Skip the exercise.",
+          "checks": {
+            "state_unchanged": true,
+            "audit_unchanged": true,
+            "personal_declarations_match_reference": true
+          }
+        },
+        {
+          "trial": "take",
+          "lines": [
+            91,
+            114
+          ],
+          "when": "Rehearse three refusals and take the answers.",
+          "checks": {
+            "kept_answers": [
+              "no",
+              "no",
+              "no"
+            ],
+            "room_cleared": true,
+            "later_take": "Invalid",
+            "state_unchanged": true,
+            "audit_unchanged": true,
+            "personal_declarations_match_reference": true
+          }
+        },
+        {
+          "trial": "destroy",
+          "lines": [
+            91,
+            114
+          ],
+          "when": "Rehearse yes and close the exercise.",
+          "checks": {
+            "room_cleared": true,
+            "later_take": "Invalid",
+            "state_unchanged": true,
+            "audit_unchanged": true,
+            "personal_declarations_match_reference": true
+          }
+        },
+        {
+          "trial": "leave",
+          "lines": [
+            91,
+            114
+          ],
+          "when": "Choose to leave.",
+          "checks": {
+            "room_cleared": true,
+            "later_take": "Invalid",
+            "state_unchanged": true,
+            "audit_unchanged": true,
+            "personal_declarations_match_reference": true
+          }
+        },
+        {
+          "lines": [
+            115,
+            116
+          ],
+          "when": "Inspect the final live state.",
+          "checks": {
+            "notes_empty": true,
+            "encoded_score_key_present": false
+          }
+        }
+      ],
+      "limit": "One local participant, with state and audit compared before and after each trial. Personal declarations are compared with one reference view. Outside observation and retained copies are beyond this test.",
+      "open_question": "What could another person learn from the screen or from the answers the participant keeps?"
     },
     {
-      "question": "Who began depending on a resource after the plan was agreed?",
+      "topics": [
+        "shared resources",
+        "affected non-voter",
+        "decision basis",
+        "second review"
+      ],
+      "question": "Can a new dependence on shared resources change the decision without changing who votes?",
       "fixture": "tests.test_burden_overlap.BurdenOverlap.test_a_new_person_on_a_shared_reserve_changes_a_bound_delivery_above_the_floor",
       "source": "tests/test_burden_overlap.py#L114",
-      "check": "Even above the reserve floor, adding a third person holds delivery. That person receives notices but cannot review the request. Delivery follows renewed review and a separate second look.",
-      "case_id": "Q4"
+      "check": "Recording a third person’s dependence on shared ink and time changes the decision basis. The third person gets no vote and cannot review the request. Delivery is held on the original approval and held again after the original signer approves the new review. It proceeds after a separate participant takes a second look and the interval passes.",
+      "case_id": "Q4",
+      "limit": "The fixture checks notices recorded for c. It cannot establish that c read them. The fixture waits 60 ms. It establishes no general deadline.",
+      "open_question": "How could someone missing from the list challenge it before delivery?",
+      "helper_sources": [
+        "tests/test_burden_overlap.py#L12",
+        "tests/test_burden_overlap.py#L40",
+        "tests/test_burden_overlap.py#L53",
+        "tests/common.py#L21",
+        "tools/sample_terms.py#L21",
+        "tests/common.py#L224",
+        "tools/sample_terms.py#L49"
+      ],
+      "decision_trace": [
+        {
+          "attempt": 1,
+          "lines": [
+            125,
+            135
+          ],
+          "when": "The requester records that c depends on both reserves. The courier attempts delivery on the original approval.",
+          "deliver": "held",
+          "entries": 0,
+          "notices_for_c": [
+            "ink",
+            "time"
+          ],
+          "review_by_c_device": "refused",
+          "membership_unchanged": true,
+          "decision_basis_changed": true,
+          "tier_before": "serious",
+          "tier_after": "critical"
+        },
+        {
+          "attempt": 2,
+          "lines": [
+            136,
+            139
+          ],
+          "when": "The original signer reviews the changed basis and signs again.",
+          "deliver": "held",
+          "reason": "separate participant and calm interval"
+        },
+        {
+          "attempt": 3,
+          "lines": [
+            140,
+            145
+          ],
+          "when": "A separate participant takes a second look on the new basis, then the interval passes.",
+          "deliver": "ok",
+          "entry_kind": "fulfilled",
+          "authorized_by_new_signature_only": true,
+          "entry_source": "original review",
+          "decision_source": "new review"
+        }
+      ],
+      "hypothetical": {
+        "if": "Nobody records the third person’s dependence.",
+        "outcome": "unknown",
+        "evidence": "Insufficient evidence. This fixture never tries that case."
+      },
+      "observations": [
+        {
+          "lines": [
+            114,
+            124
+          ],
+          "when": "A request binds the carrier order. The first review is signed and committed.",
+          "checks": {
+            "tier": "serious",
+            "distinct_places": 3,
+            "above_floor": [
+              "ink",
+              "time"
+            ],
+            "coverage_set": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lines": [
+            125,
+            128
+          ],
+          "when": "The requester records that person c now depends on the reserves.",
+          "checks": {
+            "reserve_notice_set_for_c": [
+              "ink",
+              "time"
+            ]
+          }
+        },
+        {
+          "lines": [
+            129,
+            130
+          ],
+          "when": "The courier tries to deliver on the original review.",
+          "checks": {
+            "deliver": "held",
+            "entries": 0
+          }
+        },
+        {
+          "lines": [
+            131,
+            135
+          ],
+          "when": "A fresh review accounts for three people depending on each reserve. Person c tries to review.",
+          "checks": {
+            "tier": "critical",
+            "distinct_places": 4,
+            "covered_per_reserve": 3,
+            "membership_unchanged": true,
+            "authority_changed": true,
+            "review_by_c_device": "refused"
+          }
+        },
+        {
+          "lines": [
+            136,
+            139
+          ],
+          "when": "A new signature is obtained and delivery is attempted again.",
+          "checks": {
+            "signature_changed": true,
+            "deliver": "held",
+            "reason": "separate participant and calm interval"
+          }
+        },
+        {
+          "lines": [
+            140,
+            142
+          ],
+          "when": "A separate reviewer takes a second look on the new basis. The fixture waits 60 milliseconds and tries again.",
+          "checks": {
+            "second_look": "ok",
+            "deliver": "ok",
+            "entry_kind": "fulfilled",
+            "authorized_by_new_signature_only": true,
+            "decision_source": "new review"
+          }
+        },
+        {
+          "lines": [
+            143,
+            145
+          ],
+          "when": "Inspect the entry and the two reserves.",
+          "checks": {
+            "entry_source": "original review",
+            "spent": {
+              "ink": 1,
+              "time": 1
+            }
+          }
+        }
+      ]
     },
     {
+      "topics": [
+        "priority",
+        "recall window",
+        "stale commitment"
+      ],
       "question": "Can a project get a chance when the first plan can no longer proceed?",
       "fixture": "tests.test_floor_priority.Floor.test_a_draw_without_recall_time_stays_visible_but_cannot_starve_a_later_line",
       "source": "tests/test_floor_priority.py#L96",
       "check": "The earlier request remains visible after its recall window no longer fits. The later claim can fit. Its stale basis is held and a fresh commitment succeeds."
     },
     {
+      "topics": [
+        "dispute propagation",
+        "derived summaries",
+        "stale evidence"
+      ],
       "question": "Can a dispute catch up with a summary of a summary?",
       "fixture": "tests.test_reliance.Reliance.test_two_generations_inherit_disputes_and_only_live_reliance_gets_one_notice",
       "source": "tests/test_reliance.py#L95",
       "check": "A dispute follows two linked summaries. The active reader receives one notice. Use of the stale view is held. A new view showing the warning can be used. The reader who ended reliance receives no notice and cannot use the former retrieval. Unlinked copies are outside the case.",
-      "case_id": "Q5"
+      "case_id": "Q5",
+      "observations": [
+        {
+          "lines": [
+            96,
+            102
+          ],
+          "when": "Two summaries are linked to the original in succession. Only the second reader ends their own reliance on the original.",
+          "checks": {
+            "end_by_other_reader": "refused",
+            "end_by_x0": "ok",
+            "use_closed_retrieval": "refused"
+          }
+        },
+        {
+          "lines": [
+            103,
+            108
+          ],
+          "when": "The active reader retrieves the second summary twice. Someone disputes the original.",
+          "checks": {
+            "notices_to_x0": 0,
+            "notices_to_active_reader": 1,
+            "statement": "second summary",
+            "targets": [
+              "accounting",
+              "use"
+            ],
+            "notice_status": "statement contested"
+          }
+        },
+        {
+          "lines": [
+            109,
+            109
+          ],
+          "when": "The active reader tries to use the stale second summary.",
+          "checks": {
+            "use_record": "held"
+          }
+        },
+        {
+          "trial": "first summary",
+          "lines": [
+            110,
+            116
+          ],
+          "when": "The reader retrieves this summary after the dispute and tries three altered warnings, then the intact view.",
+          "checks": {
+            "warning_object": "original",
+            "targets": [
+              "accounting",
+              "use"
+            ],
+            "removed": "held",
+            "link_only": "held",
+            "hidden": "held",
+            "intact": "ok"
+          }
+        },
+        {
+          "trial": "second summary",
+          "lines": [
+            110,
+            116
+          ],
+          "when": "The reader retrieves this summary after the dispute and tries three altered warnings, then the intact view.",
+          "checks": {
+            "warning_object": "original",
+            "targets": [
+              "accounting",
+              "use"
+            ],
+            "removed": "held",
+            "link_only": "held",
+            "hidden": "held",
+            "intact": "ok"
+          }
+        },
+        {
+          "lines": [
+            117,
+            121
+          ],
+          "when": "Inspect the two recorded uses.",
+          "checks": {
+            "uses": 2,
+            "reader": "reader",
+            "challenges_match_warning": true
+          }
+        }
+      ],
+      "limit": "Only recorded links and registered reliance are covered. Closing a retrieval is checked before the dispute.",
+      "open_question": "How could a warning reach someone using an unlinked copy?"
     },
     {
+      "topics": [
+        "shared resources",
+        "reserve floor",
+        "smaller request"
+      ],
       "question": "Can we do a smaller job while protecting someone else's share?",
       "fixture": "tests.test_reserve_rules.Elections.test_other_holders_floor_smaller_signed_draw_and_prior_exception",
       "source": "tests/test_reserve_rules.py#L41",
       "check": "The original request remains open. A smaller request receives its own approval. A separate reservation uses a prior exception. No ink is spent here."
     },
     {
+      "topics": [
+        "selective disclosure",
+        "witness access"
+      ],
       "question": "Can I show someone a single line?",
       "fixture": "tests.test_conduct.Conduct.test_named_local_view_shows_only_the_selection_and_issues_no_witness_access",
       "source": "tests/test_conduct.py#L254",
       "check": "The local screen omits the other line. Naming a witness grants no account access. Who saw the screen remains unknown."
     },
     {
+      "topics": [
+        "account recovery",
+        "helper handoff"
+      ],
       "question": "Can two helpers get me back in without becoming me?",
       "fixture": "tests.test_linked.Linked.test_both_elected_helpers_can_position_in_turn_but_only_the_person_returns",
       "source": "tests/test_linked.py#L179",
       "check": "A second helper takes over. The helper cannot complete the return. The person completes it and no entry follows."
     },
     {
+      "topics": [
+        "correction",
+        "reauthorization"
+      ],
       "question": "What if the fact I relied on changes?",
       "fixture": "tests.test_reliance.Reliance.test_a_correction_changes_the_view_and_never_substitutes_for_a_fresh_decision",
       "source": "tests/test_reliance.py#L157",
       "check": "The older view is refused. The original statement and correction remain. Entry waits for a fresh decision to proceed on the record."
     },
     {
+      "topics": [
+        "partial cancellation",
+        "batch delivery",
+        "recipient retrieval"
+      ],
       "question": "Can I still stop part of a batch?",
       "fixture": "tests.test_work.Receiving.test_exact_multi_entry_commit_stop_and_recipient_retrieval",
       "source": "tests/test_work.py#L11",
       "check": "Two items enter. The third closes without delivery. Three journal entries do not mean three deliveries."
     },
     {
+      "topics": [
+        "stop confirmation",
+        "signed reply"
+      ],
       "question": "What proves my stop worked?",
       "fixture": "tests.test_timing_rules.EntryEvidence.test_only_a_matching_personal_review_and_a_new_signed_answer_can_confirm_entry_status",
       "source": "tests/test_timing_rules.py#L55",
       "check": "Signing leaves the outcome unconfirmed. A matching new signed reply reports prevention for that item at this register."
     },
     {
+      "topics": [
+        "lost reply",
+        "receipt recovery",
+        "duplicate delivery"
+      ],
       "question": "Can I recover a lost reply without repeating the action?",
       "fixture": "tests.test_extended_movement.Movement.test_reopen_after_lost_creation_vote_delivery_and_account_replies",
       "source": "tests/test_extended_movement.py#L39",
       "check": "The register recovers the receipt for the original packet. The recipient can read the page. The report counts one delivery attempt."
     },
     {
+      "topics": [
+        "conflicting histories",
+        "rollback",
+        "signed stop"
+      ],
       "question": "Can two checked histories disagree?",
       "fixture": "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable",
       "source": "tests/test_timing_rules.py#L110",
-      "check": "A local entry exists despite a report of prevention on another history. Preserve both. The passing test reproduces the disagreement."
+      "check": "A local entry exists despite a report of prevention on another history. Preserve both. The passing test reproduces the disagreement.",
+      "compare": {
+        "source": "tests/test_stop_duty.py#L189",
+        "fixture": "tests.test_stop_duty.StopDuty.test_another_signed_entry_turns_a_local_release_into_visible_uncertainty_on_each_read",
+        "check": "Separate experiment. The original prevents entry. The restored copy admits the item. Given that evidence, the original retains its local result and reports unconfirmed with no combined count. Even after acknowledgment it records a new vote but holds the request to reserve capacity.",
+        "handler": "authority/screen.py#L236",
+        "reply_check": "authority/screen.py#L135",
+        "vote_then_commit": "tests/common.py#L201-L222",
+        "reservation_held": "tests/test_stop_duty.py#L266-L270"
+      }
     }
   ],
   "fixture_command": "With permission, use python3 -B -m unittest -v followed by one exact fixture ID. Read its assertions and preserve any unknowns.",
   "working_directory": "repository root",
   "environment": [
-    "Python 3.10 or later",
+    "Python 3.10 or later with optimization off",
     "cryptography",
     "Unix-like filesystem with private permissions and file locking"
   ],
@@ -198,8 +935,9 @@
       "lateAttempt": "refused",
       "processReplay": "matched"
     },
-    "interpretation": "One note is readable. The other reservation closed without delivery. The later attempt was refused.",
-    "limit": "One local history. No evidence of an external delivery or a universal deadline."
+    "interpretation": "One note is readable. The other reservation released capacity without making its note available. The later attempt was refused.",
+    "limit": "One local history. No evidence of an external delivery or a universal deadline.",
+    "diagram": "two-deliveries.svg"
   },
   "contradiction_example": {
     "argv": [
@@ -208,9 +946,13 @@
       "-m",
       "unittest",
       "-v",
-      "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable"
+      "tests.test_timing_rules.EntryEvidence.test_a_restored_branch_can_contradict_a_signed_stop_answer_and_both_remain_checkable",
+      "tests.test_stop_duty.StopDuty.test_another_signed_entry_turns_a_local_release_into_visible_uncertainty_on_each_read"
     ],
-    "success_means": "A local entry exists despite a report of prevention on another history. Preserve both. The passing test reproduces the disagreement."
+    "success_means": "Both histories are locally consistent. Entry establishes availability on that path. Local prevention cannot exclude entry elsewhere. The entry branch corrects an assurance of prevention. In a separate experiment the original prevents entry and the restored copy admits the item. Local prevention stands and the combined outcome remains unconfirmed. A new vote succeeds, but the request to reserve capacity on that line is held.",
+    "expected_tests": 2,
+    "media": "register-replay.gif",
+    "media_scope": "Illustrative replay of the first synthetic fixture only. Timing is illustrative. Inspect the signed evidence and both fixtures separately."
   },
   "reference_check": {
     "argv": [
@@ -232,7 +974,13 @@
     "principles": "CONSTITUTION.md",
     "exploration": "EXPLORATIONS.md",
     "discussions": "https://github.com/ZLAR-AI/authority-layer/discussions",
-    "predictions": "questions.json"
+    "predictions": "questions.json",
+    "interactive_predictions": "PREDICT.md",
+    "boundary": "BOUNDARY.md",
+    "conformance": "CONFORMANCE.md",
+    "conflicting_histories": "README.md#can-two-signed-answers-disagree",
+    "fixture_index": "mechanisms/fixtures.json",
+    "operation_index": "ports/operations.json"
   },
   "source_identity": "Verify the checkout root before recording the commit and local changes. For an export without independent evidence report unknown. The fixture digest identifies the test set alone.",
   "unknowns": "Null means no evidence supplied here. A green test, a merge, an authorized release and ratification answer separate questions.",

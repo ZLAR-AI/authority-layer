@@ -1,14 +1,14 @@
 ---
-name: A choice, a surprise or a correction
-about: Show us what you expected and what happened. A sentence is welcome.
+name: Reproducible result or correction
+about: Record a public-safe discrepancy, an independent observation or a correction.
 ---
 
-**Could this expose a person, their records or a way to act without permission?** Keep the details private. [Read the reporting instructions](https://github.com/ZLAR-AI/authority-layer/blob/main/SECURITY.md) before continuing.
+**Sensitive finding?** Keep it out of this issue. [Report privately](https://github.com/ZLAR-AI/authority-layer/blob/main/SECURITY.md).
 
-<!-- For a public example, use invented details. Skip any prompt that does not help. -->
+<!-- Use synthetic details only. Remove prompts that do not apply. -->
 
-What were you trying to make possible? Who could decide? Who else felt the effect?
+What did you expect? What did you observe? Whose decision or opportunity changes?
 
-What did you expect? What did you see instead?
+Which revision, test, example or passage did you use? How could someone check it independently?
 
-If you can, give one small example, a link to the passage or a command and revision. Which part did you check yourself?
+What remains uncertain? Link earlier work if you used it.

@@ -1,6 +1,6 @@
 {
   "title": "Make a prediction",
-  "instructions": "Choose one invented situation. Before looking up the result, record what you expect, what you think ought to happen and what evidence would change your mind. Then find the same case_id in zlar.json. If you saw the answer already, say so. This file grants no authority to run, post or act.",
+  "instructions": "Choose one invented situation. Predict each attempt in order. Who can decide? What changes the next outcome? Where is the evidence insufficient? Record separately what you think should happen and what would change your mind. Then find the same case_id in zlar.json. If you already saw an answer, label your account a reading. This file grants no authority to run, post or act.",
   "questions": [
     {
       "case_id": "Q1",
@@ -16,7 +16,7 @@
     },
     {
       "case_id": "Q4",
-      "situation": "A delivery is agreed. Supplies would still be above the minimum. A third person is now recorded as depending on them. Can the delivery go ahead on the first review? What can the third person see or decide?"
+      "situation": "A person approves a delivery that will leave both ink and time above their minimums. Before delivery, the requester records that a third person depends on both reserves. What happens on the original approval? What can the third person see or decide? If the original signer reviews and signs again, what happens on the next attempt? What would it take to finish? What could you conclude if nobody recorded the new dependence?"
     },
     {
       "case_id": "Q5",
@@ -26,5 +26,13 @@
       "case_id": "Q6",
       "situation": "Compare two trials. In one you skip a practice session. In another you rehearse three refusals and keep them. What difference would you expect in the live account and the audit? What could this comparison never tell you?"
     }
-  ]
+  ],
+  "case_join": {
+    "questions": "questions.json",
+    "from": "questions[].case_id",
+    "guide": "zlar.json",
+    "to": "examples[].case_id",
+    "match": "Require exactly one equal case_id on each side for each question. Ignore examples without case_id. List order differs. Report missing or duplicate matches as unresolved."
+  },
+  "evidence": "Keep a first prediction separate from a reading, someone else’s report and your own run. If you have already seen the outcome, record that before comparing."
 }
