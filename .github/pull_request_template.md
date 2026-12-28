@@ -1,11 +1,9 @@
-<!-- Keep sensitive findings private. See SECURITY.md. Use synthetic material and omit prompts that do not apply. One sentence can be enough for a wording fix. -->
+<!-- Use synthetic evidence. Remove irrelevant prompts. Route sensitive findings privately through SECURITY.md. -->
 
-What can someone do or understand after this change that they could not before?
+What can someone do after this change? Which decision must still hold?
 
-Whose choices could change? Give an example of what should still work and what should still be refused or held.
+Show the authorized outcome and a nearby case that must wait or be refused. Who bears any new cost?
 
-Could the same result work with less access? Did a cost or decision move to somebody else?
+Which revision and independent expectations did you compare? Include results, differences and checks left open.
 
-What did you compare? Include the revision, unchanged baseline, checks run, differing results and anything still unknown where relevant.
-
-Does this touch an interface, fixture, verifier, workflow or promise? Flag each for separate review. Link any related discussion or independent reproduction.
+Does this affect an interface, fixture, verifier, workflow or constitutional promise? Identify each for separate review.

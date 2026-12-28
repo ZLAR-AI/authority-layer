@@ -1,16 +1,19 @@
 # Local register operations
 
-In the [three-item exercise](tests/test_work.py#L11), two people agree to
-share three private pages. After the first two enter the recipient’s
-collection, one person says no. The audit reports `3` under `localEntries`.
-The third row records a release without delivery.
+[Trace a delivery](authority/work.py#L697-L721) · [Check a receipt](CLI.md#read-signed-accounts-and-keep-copies) · [Compare conflicting records](README.md#can-two-signed-answers-disagree)
 
-**Two pages were available. Which did the recipient retrieve?** The
+An audit reports `localEntries: 3`. How many disclosures took place?
+
+In the [three-item case](tests/test_work.py#L11), two people authorize
+three private items. After the first two enter the register, one person
+withdraws. The third entry records a release without delivery.
+
+**Two items were available. Which did the recipient retrieve?** The
 first two rows say `fulfilled` and the third says `released`. Look at
-who asks to read each one. The desk refuses a different recipient’s
-request for the first page. The named recipient gets the second and
+who asks to read each one. The register refuses a different recipient’s
+request for the first item. The named recipient gets the second and
 cannot retrieve the third. We still don’t know whether the named
-recipient read the first page.
+recipient read the first item.
 
 Tell the people who entrusted the work to an agent what the register
 made available, what someone retrieved, what a stop prevented and what
@@ -67,7 +70,7 @@ that date, for that item at that register.
 
 | State | What you can tell the person |
 | --- | --- |
-| `unconfirmed` | We can’t confirm the outcome. This item could still enter. |
+| `unconfirmed` | The outcome remains unresolved. Check for conflicting signed answers. Another copy may already have admitted the item. |
 | `entered` | This item entered the local collection. |
 | `expired` | The entry window passed. The register released this item without entry. |
 | `released` | The reservation closed without entry. This answer doesn’t say your stop caused it. |
@@ -85,6 +88,8 @@ include the earlier signed answer with `--claimed FILE` in a new
 `stop-query` for the same item and stop. Hold further affected work until
 you can reconcile the histories. This is your duty as operator. Passing
 the test does not establish that the hold happens automatically.
+
+In [a second test](tests/test_stop_duty.py#L189-L270), the copy that reported prevention receives incompatible entry evidence. It preserves the local result and reports uncertainty. It records a fresh vote but holds the request to reserve capacity on the affected line. That specific local hold does not establish that a different copy has learned of the conflict. Accepting uncertainty grants no new authority.
 
 ## Recover after a missing or interrupted response
 

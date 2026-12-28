@@ -2,7 +2,11 @@
 
 *Proposed process for official ZLAR editions. This candidate has no official release or recorded acceptance. The [draft Constitution](CONSTITUTION.md) awaits ratification.*
 
-Anyone can ask a question, propose a change, test the answer or publish an independent implementation under the [license](LICENSE). A contributor may find a better way to keep a promise. A contributor may also discover a reason to change the promise. We need to be able to tell which they have done.
+Anyone may question the design, test the answer, propose a change or publish an independent implementation under the [license](LICENSE).
+
+A revision can improve the implementation, alter an interface, change the evidence required for conformity or change what a person is entitled to expect. A single patch can do all four. Review each effect under the authority that governs it.
+
+Under terms that permit succession, [a replacement can take custody of a draft](tests/test_routes.py#L12-L31). Work stays paused until the successor explicitly resumes it. Suppose a patch also lets the successor cast a vote reserved to the person who delegated the task. Who has authority to transfer that vote? A passing test suite cannot settle that question.
 
 ## Four decisions
 
@@ -14,8 +18,6 @@ Anyone can ask a question, propose a change, test the answer or publish an indep
 | Any change to the Constitution | Put the old and proposed commitments side by side. Name whose freedom would grow and who could lose a choice. | Anyone may propose. [Article V](CONSTITUTION.md#v-amendment-and-ratification) reserves ratification to the founder. |
 
 The table describes the review each kind of change needs. It grants no one a new authority to merge or release. Where an acceptance role is unspecified, identify who is authorized before proceeding.
-
-A proposal may touch several rows. Follow each one that applies. For example, letting a helper vote where today the helper can handle a request would affect a person’s authority, even if the change takes one line.
 
 ## An independent decision
 

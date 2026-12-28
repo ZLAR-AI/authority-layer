@@ -1,6 +1,10 @@
-# What would convince someone else?
+# What did the implementation establish?
 
-A helper can take work off your hands. Can they cast your vote? A test of the [handover](tests/test_help.py#L26) has to show both the useful thing the helper can do and where their authority ends.
+A [passing test](tests/test_timing_rules.py#L110-L147) can reproduce mutually inconsistent answers. Separate reproduction of a single result, conformity to the full fixture set and enforcement at an independent destination. Each needs its own evidence.
+
+A [delegation](tests/test_help.py#L26) must preserve useful work and refuse the helper’s attempt to approve. A system that refuses both loses the capability. A system that permits both transfers a decision the person kept.
+
+The [two-provider experiment](CHALLENGE.md) and [research questions](EXPLORATIONS.md) invite new results. They do not extend the fixture set.
 
 A **fixture** fixes the setup, actions and expected results for a case. Under [Article III of the draft Constitution](CONSTITUTION.md#iii-the-builder), conformity requires passing every fixture without narrowing any of them. A single passing case can teach you a great deal. Report it as one case.
 
@@ -16,7 +20,7 @@ Use a clean, trusted checkout. Follow [the setup instructions](README.md#try-it-
 
 **Run one full check at a time on a quiet machine.** Some fixtures use real deadlines. Keep load tests separate. If a deadline is missed, retain the result, run the check in isolation and report both outcomes even if the second passes.
 
-Allow time for the full check. The runner uses the implementation, tests and indexes in that checkout. A successful exit and final `PASS` describe that combination. It expects 802 fixtures and coverage of 263 registered operations. The numbers alone cannot show whether someone changed an assertion. [One test succeeds by reproducing a contradiction](README.md#can-two-signed-answers-disagree).
+Allow time for the full check. The runner uses the implementation, tests and indexes in that checkout. A successful exit and final `PASS` describe that combination. It expects 802 fixtures and coverage of 263 registered operations. The numbers alone cannot show whether someone changed an assertion. [One passing test shows how two locally consistent answers can disagree](README.md#can-two-signed-answers-disagree).
 
 ## Identify the fixtures
 
@@ -40,7 +44,15 @@ This establishes internal consistency. The same person could change both the man
 
 ## What if you prevent a failure the test reproduces?
 
-Suppose your design prevents the two conflicting histories in [this test](tests/test_timing_rules.py#L110). Show where the histories would have diverged and what you observed there. Can an authorized delivery still succeed under consistent conditions? Report both outcomes.
+Suppose your design prevents the two conflicting histories in [this test](tests/test_timing_rules.py#L110). Keep the original timing and competing actions. Identify the first event your design rules out. What could an independent observer establish?
+
+- If withdrawal won, show how the observer can rule out both prior entry and any remaining path to entry under that authorization.
+- If an authorized entry won, show where and when it happened and why no copy could give a conflicting assurance of prevention.
+- If the order remains unresolved, identify which actions must wait and what evidence would settle the question.
+
+If your design needs a shared witness, repeat with the witness unavailable. Record what the person learns, what remains possible and how long they must wait.
+
+Then run a case in which delivery is still authorized. Show that the intended recipient can obtain the item before the deadline. A design that refuses every request would avoid conflicting answers at the cost of the work itself. These are proposed comparisons, outside the current fixture set.
 
 Under the present draft, an assertion you cannot reproduce remains an unmet assertion. Keep that result visible even if you believe your design serves the person better. [Propose a change to the standard](GOVERNANCE.md) with the original expectation, your alternative and a case that would expose a weaker guarantee. A reviewer cannot waive the assertion by agreeing with your reasoning.
 
